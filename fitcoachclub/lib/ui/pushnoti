@@ -1,0 +1,23 @@
+https://www.googleapis.com/auth/firebase.messaging
+https://developers.google.com/oauthplayground/
+https://fcm.googleapis.com/v1/projects/fit-coach-club/messages:send
+flutter pub run build_runner build
+flutter run --profile
+
+{
+  "message": {
+    "token": "cSNvDCJeTXKNYen3vF5t6I:APA91bG12Q9vpIm11btIRigFY_TQotEqKLS8iglIGJeHgEl6P2f66Pk-x0KktpHkfRpPyKOkKzddqui9KANbq66FOPRRHLmRlWqkrXE6gdbXCLG2PKAB_os",
+    "notification": {
+      "title": "Hello Shahbaz",
+      "body": "You clicked the notification"
+    },
+    "data": {
+      "title": "Hello Shahbaz",
+      "body": "You clicked the notification data",
+      "screen": "home"
+    },
+    "android": {
+      "priority": "HIGH"
+    }
+  }
+}

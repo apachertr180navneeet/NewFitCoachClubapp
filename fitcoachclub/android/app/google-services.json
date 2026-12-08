@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "73515452238",
+    "project_id": "fit-coach-club",
+    "storage_bucket": "fit-coach-club.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:73515452238:android:d74f91c30b529d8a78401f",
+        "android_client_info": {
+          "package_name": "com.fitcoachclub.fitcoachclub"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA8laOE6nGVhlfwr5N6lHbcrXnk0EKzSBw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
