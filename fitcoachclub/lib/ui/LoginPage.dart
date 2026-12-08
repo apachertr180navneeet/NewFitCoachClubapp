@@ -235,6 +235,7 @@ class _LoginPageState extends State<LoginPage> {
       body: body,
       fromJson: (json) => LoginResponseModel.fromJson(json),
     );
+    if (!mounted) return;
     if (response.statusCode == 200) {
       _dialog?.hide();
       if(response.data?.status==true){

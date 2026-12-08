@@ -295,6 +295,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         'weight_goal': _goalWeightController.text.toString(),
       },
     );
+    if (!mounted) return;
     if (apiResponse.statusCode == 200) {
       _dialog?.hide();
       ShowToast.showToast(

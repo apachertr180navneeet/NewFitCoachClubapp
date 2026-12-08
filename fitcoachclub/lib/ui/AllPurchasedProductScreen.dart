@@ -1,4 +1,4 @@
-import 'dart:io';
+﻿import 'dart:io';
 
 import 'package:fitcoachclub/ui/InvoiceScreen.dart';
 import 'package:flutter/material.dart';
@@ -89,7 +89,7 @@ class _AllpurchasedproductscreenState
       color: Colors.white,
       margin: const EdgeInsets.only(bottom: 16.0),
       elevation: 2,
-      shadowColor: Colors.grey.withOpacity(0.15),
+      shadowColor: Colors.grey.withValues(alpha: 0.15),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(4.0),
       ),
@@ -125,7 +125,7 @@ class _AllpurchasedproductscreenState
                   padding: EdgeInsets.symmetric(horizontal: 10,vertical: 5),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(12),
-                    color: Colors.black.withOpacity(0.1)
+                    color: Colors.black.withValues(alpha: 0.1)
                   ),
                   child: Row(
                     children: [
@@ -143,7 +143,7 @@ class _AllpurchasedproductscreenState
                   ),
                 ),
                 Text(
-                  'Total: ₹${order.totalAmount.toStringAsFixed(2)}',
+                  'Total: â‚¹${order.totalAmount.toStringAsFixed(2)}',
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.bold,
                     fontSize: 18,

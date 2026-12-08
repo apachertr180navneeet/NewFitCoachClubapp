@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:fitcoachclub/ui/LoginPage.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:logger/logger.dart';
@@ -12,7 +13,7 @@ import 'ApiResponse.dart';
 
 class ApiHelper {
   /// ===========================
-  /// 🔹 RETRY DELAY WITH COUNTDOWN
+  /// ðŸ”¹ RETRY DELAY WITH COUNTDOWN
   /// ===========================
   static Future<void> _handleRetryDelay({
     int? retryDelaySeconds,
@@ -32,7 +33,7 @@ class ApiHelper {
   }
 
   /// ===========================
-  /// 🔹 POST REQUEST
+  /// ðŸ”¹ POST REQUEST
   /// ===========================
   static Future<ApiResponse<T>> postRequest<T>({
     required String url,
@@ -40,7 +41,7 @@ class ApiHelper {
     required T Function(Map<String, dynamic>) fromJson,
     int maxRetries = 0,
 
-    /// ✅ OPTIONAL
+    /// âœ… OPTIONAL
     int? retryDelaySeconds,
     Function(int remainingSeconds)? onRetryCountdown,
   }) async {
@@ -60,17 +61,17 @@ class ApiHelper {
             "Authorization": "Bearer $token",
           },
         )
-            .timeout(const Duration(seconds: 10)); // ⏱ reduced timeout
+            .timeout(const Duration(seconds: 10)); // â± reduced timeout
 
         /// ===========================
-        /// 🔹 SAFE JSON PARSE
+        /// ðŸ”¹ SAFE JSON PARSE
         /// ===========================
         Map<String, dynamic>? decoded;
 
         try {
           decoded = json.decode(response.body);
         } catch (e) {
-          print("❌ Invalid JSON → retrying...");
+          debugPrint("âŒ Invalid JSON â†’ retrying...");
 
           if (attempt >= maxRetries) {
             return ApiResponse(
@@ -87,11 +88,11 @@ class ApiHelper {
             onRetryCountdown: onRetryCountdown,
           );
 
-          continue; // 🔥 retry again
+          continue; // ðŸ”¥ retry again
         }
 
         /// ===========================
-        /// 🔹 LOGGING
+        /// ðŸ”¹ LOGGING
         /// ===========================
         String logData =
             "EndPoint=> $url\nToken=> $token\nparameter=> ${json.encode(body)} \nresponse=> $decoded";
@@ -101,7 +102,7 @@ class ApiHelper {
         logger.i("ApiResponse\n$logData");
 
         /// ===========================
-        /// ✅ SUCCESS
+        /// âœ… SUCCESS
         /// ===========================
         if (response.statusCode == 200 && decoded?['_status'] == true) {
           final model = fromJson(decoded!);
@@ -112,7 +113,7 @@ class ApiHelper {
         }
 
         /// ===========================
-        /// 🔴 TOKEN EXPIRED
+        /// ðŸ”´ TOKEN EXPIRED
         /// ===========================
         if (response.statusCode == 401) {
           await SharedPrefService.clearAll();
@@ -126,12 +127,12 @@ class ApiHelper {
         }
 
         /// ===========================
-        /// 🔁 RETRY FOR BAD RESPONSE (OPTIONAL BUT IMPORTANT)
+        /// ðŸ” RETRY FOR BAD RESPONSE (OPTIONAL BUT IMPORTANT)
         /// ===========================
         if (attempt < maxRetries) {
           attempt++;
 
-          print("⚠️ Bad response → retrying... Attempt: $attempt");
+          debugPrint("âš ï¸ Bad response â†’ retrying... Attempt: $attempt");
 
           await _handleRetryDelay(
             retryDelaySeconds: retryDelaySeconds,
@@ -141,7 +142,7 @@ class ApiHelper {
           continue;
         }
 
-        /// 🔴 FINAL FAILURE
+        /// ðŸ”´ FINAL FAILURE
         return ApiResponse(
           statusCode: response.statusCode,
           data: null,
@@ -150,7 +151,7 @@ class ApiHelper {
       }
 
       /// ===========================
-      /// 🔁 TIMEOUT
+      /// ðŸ” TIMEOUT
       /// ===========================
       on TimeoutException catch (_) {
         if (attempt >= maxRetries) {
@@ -162,7 +163,7 @@ class ApiHelper {
         }
 
         attempt++;
-        print("⏱ Timeout → retrying... Attempt: $attempt");
+        debugPrint("â± Timeout â†’ retrying... Attempt: $attempt");
 
         await _handleRetryDelay(
           retryDelaySeconds: retryDelaySeconds,
@@ -171,7 +172,7 @@ class ApiHelper {
       }
 
       /// ===========================
-      /// 🔁 NO INTERNET
+      /// ðŸ” NO INTERNET
       /// ===========================
       on SocketException catch (_) {
         if (attempt >= maxRetries) {
@@ -183,7 +184,7 @@ class ApiHelper {
         }
 
         attempt++;
-        print("📡 No Internet → retrying... Attempt: $attempt");
+        debugPrint("ðŸ“¡ No Internet â†’ retrying... Attempt: $attempt");
 
         await _handleRetryDelay(
           retryDelaySeconds: retryDelaySeconds,
@@ -192,7 +193,7 @@ class ApiHelper {
       }
 
       /// ===========================
-      /// 🔁 CLIENT ERROR
+      /// ðŸ” CLIENT ERROR
       /// ===========================
       on http.ClientException catch (_) {
         if (attempt >= maxRetries) {
@@ -204,7 +205,7 @@ class ApiHelper {
         }
 
         attempt++;
-        print("🌐 ClientException → retrying... Attempt: $attempt");
+        debugPrint("ðŸŒ ClientException â†’ retrying... Attempt: $attempt");
 
         await _handleRetryDelay(
           retryDelaySeconds: retryDelaySeconds,
@@ -213,10 +214,10 @@ class ApiHelper {
       }
 
       /// ===========================
-      /// 🔴 UNKNOWN ERROR
+      /// ðŸ”´ UNKNOWN ERROR
       /// ===========================
       catch (e) {
-        print("🔥 API ERROR: $e");
+        debugPrint("ðŸ”¥ API ERROR: $e");
 
         return ApiResponse(
           statusCode: 500,
@@ -228,7 +229,7 @@ class ApiHelper {
   }
 
   /// ===========================
-  /// 🔹 MULTIPART UPLOAD
+  /// ðŸ”¹ MULTIPART UPLOAD
   /// ===========================
   static Future<http.StreamedResponse> uploadMultipart({
     required String endpoint,
@@ -272,10 +273,10 @@ class LongLogOutput extends LogOutput {
   void output(OutputEvent event) {
     for (var line in event.lines) {
       while (line.length > chunkSize) {
-        print(line.substring(0, chunkSize));
+        debugPrint(line.substring(0, chunkSize));
         line = line.substring(chunkSize);
       }
-      print(line); // print remaining part
+      debugPrint(line); // print remaining part
     }
   }
 }

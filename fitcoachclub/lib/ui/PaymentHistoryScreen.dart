@@ -35,7 +35,7 @@ class _PaymenthistoryscreenState extends State<Paymenthistoryscreen> {
     MonthItem("Dec", "12"),
   ];
   MonthItem? _selectedMonth;
-  DateTime _selectedDate = DateTime.now();
+  final DateTime _selectedDate = DateTime.now();
   int? _selectedYear;
   late List<int> _years;
   int currentPage = 1;
@@ -90,7 +90,7 @@ class _PaymenthistoryscreenState extends State<Paymenthistoryscreen> {
               ),
               body: Column(
                 children: [
-                  Text("Remaining Amount : ${remainingAmount}",
+                  Text("Remaining Amount : $remainingAmount",
                   style: GoogleFonts.poppins(
                     color: Colors.red,
                     fontSize: 15.sp,
@@ -240,7 +240,7 @@ class _PaymenthistoryscreenState extends State<Paymenthistoryscreen> {
                                           MainAxisAlignment.spaceBetween,
                                       children: [
                                         Text(
-                                          "${model.orderId == null ? "Payment" : "Order ID: ${model.orderId}"}",
+                                          model.orderId == null ? "Payment" : "Order ID: ${model.orderId}",
                                           style: GoogleFonts.poppins(
                                             color: Colors.black,
                                             fontWeight: FontWeight.bold,
@@ -252,14 +252,6 @@ class _PaymenthistoryscreenState extends State<Paymenthistoryscreen> {
                                             horizontal: 5.w,
                                             vertical: 2.h,
                                           ),
-                                          child: Text(
-                                            model.paymentType ?? "",
-                                            style: GoogleFonts.poppins(
-                                              color: Colors.white,
-                                              fontWeight: FontWeight.w600,
-                                              fontSize: 12.sp,
-                                            ),
-                                          ),
                                           decoration: BoxDecoration(
                                             color:
                                                 model.paymentType == "Pending"
@@ -267,6 +259,14 @@ class _PaymenthistoryscreenState extends State<Paymenthistoryscreen> {
                                                     : Colors.green,
                                             borderRadius: BorderRadius.circular(
                                               10.r,
+                                            ),
+                                          ),
+                                          child: Text(
+                                            model.paymentType ?? "",
+                                            style: GoogleFonts.poppins(
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.w600,
+                                              fontSize: 12.sp,
                                             ),
                                           ),
                                         ),

@@ -1,4 +1,4 @@
-import 'dart:io';
+﻿import 'dart:io';
 
 import 'package:fitcoachclub/apiModel/NotificationResponseModel/NotificaitonsResponseModel.dart';
 import 'package:flutter/material.dart';
@@ -57,7 +57,7 @@ class _NotificationscreenState extends State<Notificationscreen> {
               color: Colors.white,
               margin: const EdgeInsets.only(bottom: 16.0),
               elevation: 2,
-              shadowColor: Colors.grey.withOpacity(0.1),
+              shadowColor: Colors.grey.withValues(alpha: 0.1),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(4.0),
               ),
@@ -116,6 +116,6 @@ class _NotificationscreenState extends State<Notificationscreen> {
   }
   String formatDate(String date) {
     final DateTime parsed = DateTime.parse(date).toLocal();
-    return DateFormat('dd MMM yyyy • hh:mm a').format(parsed);
+    return DateFormat('dd MMM yyyy â€¢ hh:mm a').format(parsed);
   }
 }

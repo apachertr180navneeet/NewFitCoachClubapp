@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_swipe_button/flutter_swipe_button.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../apiModel/PlaceOrder/PlaceOrderResponseModel.dart';
@@ -35,14 +34,14 @@ class _CheckoutscreenState extends State<Checkoutscreen> {
     // TODO: implement initState
     super.initState();
     _dialog = ProgressDialog(context: context);
-    print("CartItemssss  ${jsonEncode(widget.cartItems)}");
+    debugPrint("CartItemssss  ${jsonEncode(widget.cartItems)}");
 
 
-    widget.cartItems.forEach((item){
+    for (final item in widget.cartItems) {
       cartTotalAmount += (item.product.price * item.quantity);
-    });
+    }
 
-    print("CartAmounttt ${cartTotalAmount}");
+    debugPrint("CartAmounttt $cartTotalAmount");
 
   }
 
@@ -85,7 +84,7 @@ class _CheckoutscreenState extends State<Checkoutscreen> {
               return Card(
                 margin: EdgeInsets.only(bottom: 16.0),
                 elevation: 2,
-                shadowColor: Colors.grey.withOpacity(0.1),
+                shadowColor: Colors.grey.withValues(alpha: 0.1),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16.0),
                 ),
@@ -124,7 +123,7 @@ class _CheckoutscreenState extends State<Checkoutscreen> {
                               MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  '₹${product.price.toStringAsFixed(2)}',
+                                  'â‚¹${product.price.toStringAsFixed(2)}',
                                   style: GoogleFonts.poppins(
                                     color: Colors.black,
                                     fontWeight: FontWeight.bold,
@@ -159,7 +158,7 @@ class _CheckoutscreenState extends State<Checkoutscreen> {
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.grey.withOpacity(0.2),
+                    color: Colors.grey.withValues(alpha: 0.2),
                     spreadRadius: 2,
                     blurRadius: 8,
                   ),
@@ -179,7 +178,7 @@ class _CheckoutscreenState extends State<Checkoutscreen> {
                       ),
                       SizedBox(width: 10),
                       Text(
-                        '₹${cartTotalAmount.toStringAsFixed(2)}',
+                        'â‚¹${cartTotalAmount.toStringAsFixed(2)}',
                         style: GoogleFonts.poppins(
                           color: Colors.black,
                           fontWeight: FontWeight.bold,
@@ -230,14 +229,6 @@ class _CheckoutscreenState extends State<Checkoutscreen> {
                                 Icons.double_arrow_rounded,
                                 color: Colors.white,
                               ),
-                              child: Text(
-                                "Swipe to purchase product",
-                                style: GoogleFonts.poppins(
-                                  fontSize: 15.sp,
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w800,
-                                ),
-                              ),
                               activeThumbColor: Color(0xff2F9D8E),
                               activeTrackColor: Colors.black,
                               onSwipe: () {
@@ -252,7 +243,7 @@ class _CheckoutscreenState extends State<Checkoutscreen> {
                                   )
                                       .toList(),
                                 );
-                                print(
+                                debugPrint(
                                   jsonEncode(
                                     widget.cartItems
                                         .map(
@@ -266,6 +257,14 @@ class _CheckoutscreenState extends State<Checkoutscreen> {
                                 );
                                 checkout(data);
                               },
+                              child: Text(
+                                "Swipe to purchase product",
+                                style: GoogleFonts.poppins(
+                                  fontSize: 15.sp,
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
                             ),
                             SizedBox(height: 15.h,),
                             Align(
@@ -294,6 +293,10 @@ class _CheckoutscreenState extends State<Checkoutscreen> {
                         horizontal: 15,
                         vertical: 8,
                       ),
+                      decoration: BoxDecoration(
+                        color: Color(0xff2F9D8E),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
                       child: Text(
                         "Checkout",
                         style: GoogleFonts.poppins(
@@ -301,10 +304,6 @@ class _CheckoutscreenState extends State<Checkoutscreen> {
                           fontWeight: FontWeight.bold,
                           fontSize: 18,
                         ),
-                      ),
-                      decoration: BoxDecoration(
-                        color: Color(0xff2F9D8E),
-                        borderRadius: BorderRadius.circular(10),
                       ),
                     ),
                   ),
@@ -324,6 +323,7 @@ class _CheckoutscreenState extends State<Checkoutscreen> {
       body: body,
       fromJson: (json) => PlaceOrderResponseModel.fromJson(json),
     );
+    if (!mounted) return;
 
     if (response.statusCode == 200) {
       _dialog?.hide();

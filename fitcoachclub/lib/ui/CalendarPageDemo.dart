@@ -93,7 +93,7 @@ class _CalendarpagedemoState extends State<Calendarpagedemo> {
                                 ),
                               ),
                               TextSpan(
-                                text: '${percentOfAttendance}%',
+                                text: '$percentOfAttendance%',
                                 style: GoogleFonts.poppins(
                                   color: Color(0xff198e52),
                                   fontSize: 16.sp,
@@ -105,7 +105,7 @@ class _CalendarpagedemoState extends State<Calendarpagedemo> {
                         ),
                       ),
                       setupCalendarData(),
-                      Divider(color: Colors.black.withOpacity(0.1)),
+                      Divider(color: Colors.black.withValues(alpha: 0.1)),
                       Expanded(
                         child: ListView.builder(
                           itemCount: arrCombineData.length,
@@ -238,17 +238,17 @@ class _CalendarpagedemoState extends State<Calendarpagedemo> {
           List<Calendarcombinemodel> validDays;
           disabled.addAll(response.data?.data?.absentDates ?? []);
 // Disabled (optional: sort if needed)
-          disabled.forEach((element) {
+          for (final element in disabled) {
             arrCombineData.add(Calendarcombinemodel(element, false, 0));
-          });
+          }
 
 // Present
           present.addAll(response.data?.data?.presentDates ?? []);
          // present.sort((a, b) => b.compareTo(a)); // latest first
 
-          present.forEach((element) {
+          for (final element in present) {
             arrCombineData.add(Calendarcombinemodel(element, true, 1));
-          });
+          }
 
 // FINAL SORT (important)
          /* arrCombineData.sort((a, b) {
@@ -268,7 +268,7 @@ class _CalendarpagedemoState extends State<Calendarpagedemo> {
 
       /*    var peresentCount = arrCombineData.where((item) => item.isPresent == true).length;
           double percentPresent = (peresentCount / arrCombineData.length) * 100;
-          print("PresentcountData   ${percentPresent.toStringAsFixed(1)}");
+          debugPrint("PresentcountData   ${percentPresent.toStringAsFixed(1)}");
           percentOfAttendance = double.parse(percentPresent.toStringAsFixed(1));*/
 
 
@@ -293,7 +293,7 @@ class _CalendarpagedemoState extends State<Calendarpagedemo> {
           percentOfAttendance =
               double.parse(percent.toStringAsFixed(1));
 
-          print("Attendance %: $percentOfAttendance");
+          debugPrint("Attendance %: $percentOfAttendance");
 
 
         });
@@ -319,7 +319,7 @@ class CustomCalendar extends StatefulWidget {
   final List<DateTime> disabledDates; // Red - Absent
   final List<DateTime> presentDates; // Yellow - Present
   final List<DateTime> offDates; // Grey - Off day
-  final bool disableWeekends; // ✅ New
+  final bool disableWeekends; // âœ… New
   final Function(DateTime) onDateSelected;
   final Function(DateTime)? onMonthChanged;
 

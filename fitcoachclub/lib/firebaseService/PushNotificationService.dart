@@ -1,4 +1,5 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 class NotificationService {
@@ -24,13 +25,13 @@ class NotificationService {
     await _local.initialize(
       settings,
       onDidReceiveNotificationResponse: (response) {
-        print("NotificationClicked  ${response.payload}");
+        debugPrint("NotificationClicked  ${response.payload}");
       },
     );
 
     // FCM token
     String? token = await FirebaseMessaging.instance.getToken();
-    print("FCM TOKEN: $token");
+    debugPrint("FCM TOKEN: $token");
 
     // Foreground notification
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
@@ -54,7 +55,7 @@ class NotificationService {
 
     // When app opened from notification
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
-      print("NotificationClicked  ${message.data['title']}");
+      debugPrint("NotificationClicked  ${message.data['title']}");
     });
   }
 }

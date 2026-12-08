@@ -59,7 +59,7 @@ class _GraphdemoscreenState extends State<Graphdemoscreen> {
           children: [
             const SizedBox(height: 20),
 
-            Container(
+            SizedBox(
               height: 250,
               child: WeightLineChart(weightData: weightData),
             ),
@@ -247,15 +247,15 @@ class WeightLineChart extends StatelessWidget {
           strokeColor: const Color(0xff2F9D8E),
         ),
       ),
-      // 🔥 FILL COLOR
+      // ðŸ”¥ FILL COLOR
       belowBarData: BarAreaData(
         show: true,
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            const Color(0xff2F9D8E).withOpacity(0.4),
-            const Color(0xff2F9D8E).withOpacity(0.05),
+            const Color(0xff2F9D8E).withValues(alpha: 0.4),
+            const Color(0xff2F9D8E).withValues(alpha: 0.05),
           ],
         ),
       ),

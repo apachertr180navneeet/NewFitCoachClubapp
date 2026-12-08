@@ -1,4 +1,4 @@
-import 'dart:io';
+﻿import 'dart:io';
 
 import 'package:fitcoachclub/ui/ProductListScreen.dart'; // Reusing the CartItem and Product classes
 import 'package:flutter/material.dart';
@@ -71,7 +71,7 @@ class _InvoicescreenState extends State<Invoicescreen> {
                             ]),
                       ),
                       pw.Text(
-                          '₹${(item.product.price * item.quantity).toStringAsFixed(2)}'),
+                          'â‚¹${(item.product.price * item.quantity).toStringAsFixed(2)}'),
                     ],
                   ),
                 ),
@@ -80,7 +80,7 @@ class _InvoicescreenState extends State<Invoicescreen> {
               pw.Row(
                 mainAxisAlignment: pw.MainAxisAlignment.end,
                 children: [
-                  pw.Text('Total: ₹${subtotal.toStringAsFixed(2)}',
+                  pw.Text('Total: â‚¹${subtotal.toStringAsFixed(2)}',
                       style: pw.TextStyle(
                           fontSize: 18, fontWeight: pw.FontWeight.bold)),
                 ],
@@ -184,7 +184,7 @@ class _InvoicescreenState extends State<Invoicescreen> {
     return Card(
       color: Colors.white,
       elevation: 2,
-      shadowColor: Colors.grey.withOpacity(0.1),
+      shadowColor: Colors.grey.withValues(alpha: 0.1),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: ListView.separated(
         shrinkWrap: true,
@@ -210,7 +210,7 @@ class _InvoicescreenState extends State<Invoicescreen> {
             ),
             subtitle: Text('Qty: ${item.quantity}'),
             trailing: Text(
-              '₹${(item.product.price * item.quantity).toStringAsFixed(2)}',
+              'â‚¹${(item.product.price * item.quantity).toStringAsFixed(2)}',
               style: GoogleFonts.poppins(
                   fontWeight: FontWeight.w500, fontSize: 16),
             ),
@@ -267,7 +267,7 @@ class _InvoicescreenState extends State<Invoicescreen> {
                   style: GoogleFonts.poppins(
                       fontSize: 20, fontWeight: FontWeight.bold)),
               Text(
-                '₹${total.toStringAsFixed(2)}',
+                'â‚¹${total.toStringAsFixed(2)}',
                 style: GoogleFonts.poppins(
                     fontSize: 24, fontWeight: FontWeight.bold),
               ),

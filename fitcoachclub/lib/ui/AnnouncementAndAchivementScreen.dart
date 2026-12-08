@@ -1,4 +1,4 @@
-import 'dart:io';
+﻿import 'dart:io';
 
 import 'package:fitcoachclub/widgets/Glide.dart';
 import 'package:flutter/material.dart';
@@ -101,7 +101,7 @@ class _AnnouncementandachivementscreenState
       color: Colors.white,
       margin: const EdgeInsets.symmetric(horizontal: 16.0),
       elevation: 2,
-      shadowColor: Colors.grey.withOpacity(0.15),
+      shadowColor: Colors.grey.withValues(alpha: 0.15),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4.0)),
       child: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -112,7 +112,7 @@ class _AnnouncementandachivementscreenState
               width: 60,
               height: 60,
               decoration: BoxDecoration(
-                color: item.iconColor.withOpacity(0.15),
+                color: item.iconColor.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: ClipRRect(

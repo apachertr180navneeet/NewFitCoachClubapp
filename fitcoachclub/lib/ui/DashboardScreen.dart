@@ -22,7 +22,7 @@ import 'ProductListScreen.dart';
 import 'QRViewExample.dart';
 
 class DashboardScreen extends StatefulWidget {
-  DashboardScreen({super.key, this.initialIndex = 0});
+  const DashboardScreen({super.key, this.initialIndex = 0});
 
   final int initialIndex;
 
@@ -43,7 +43,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     _dialog = ProgressDialog(context: context);
     _pageController = PageController(initialPage: _selectedIndex);
 
-    print("NotificationTypeData  ${userController.notificationType.value}");
+    debugPrint("NotificationTypeData  ${userController.notificationType.value}");
     WidgetsBinding.instance.addPostFrameCallback((_) {});
     _initAsync();
   }
@@ -52,10 +52,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
     await WidgetsBinding.instance.endOfFrame;
     final messaging = FirebaseMessaging.instance;
 
-    // 🔐 Request permission (iOS only, safe on Android)
+    // ðŸ” Request permission (iOS only, safe on Android)
     await messaging.requestPermission(alert: true, badge: true, sound: true);
 
-    // 🍎 iOS-specific APNS handling
+    // ðŸŽ iOS-specific APNS handling
     if (Platform.isIOS) {
       String? apnsToken;
       int retry = 0;
@@ -67,19 +67,19 @@ class _DashboardScreenState extends State<DashboardScreen> {
       }
 
       if (apnsToken == null) {
-        print("❌ APNS token not available (iOS)");
+        debugPrint("âŒ APNS token not available (iOS)");
         return;
       }
     }
 
-    // ✅ Safe for BOTH Android & iOS
+    // âœ… Safe for BOTH Android & iOS
     final String? fcmToken = await messaging.getToken();
 
     if (fcmToken != null && fcmToken.isNotEmpty) {
       updateDeviceInfo(fcmToken);
-      print("✅ FCM TOKEN: $fcmToken");
+      debugPrint("âœ… FCM TOKEN: $fcmToken");
     } else {
-      print("❌ FCM token is null");
+      debugPrint("âŒ FCM token is null");
     }
   }
 
@@ -87,7 +87,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     await WidgetsBinding.instance.endOfFrame;
     String? token = await FirebaseMessaging.instance.getToken();
     updateDeviceInfo(token ?? "");
-    print("FCMTOKENDashboard: $token");
+    debugPrint("FCMTOKENDashboard: $token");
   }*/
 
   @override
@@ -274,6 +274,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         body: body,
         fromJson: (json) => ScanQrCodeResponseModel.fromJson(json),
       );
+      if (!mounted) return;
       if (apiResponse.statusCode == 200) {
         _dialog?.hide();
         if (apiResponse.data?.status == true) {
@@ -296,7 +297,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       }
     } catch (e) {
       _dialog?.hide();
-      print(e);
+      debugPrint(e.toString());
     }
   }
 
@@ -329,7 +330,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         "app_version": packageInfo.version,
       };
     }
-    print("DeviceBody  $body");
+    debugPrint("DeviceBody  $body");
 
     ApiHelper.postRequest(
       url: "https://fitcoachclub.com/api/users/update-device-info",

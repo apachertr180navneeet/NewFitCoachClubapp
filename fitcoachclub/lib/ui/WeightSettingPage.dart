@@ -106,7 +106,7 @@ class _WeightSettingPageState extends State<WeightSettingPage> {
                               controller: weightTextController,
                             ),
                             SizedBox(height: 20),
-                            Container(
+                            SizedBox(
                               width: double.infinity,
                               child: ElevatedButton(
                                 onPressed: () async{
@@ -160,7 +160,7 @@ class _WeightSettingPageState extends State<WeightSettingPage> {
   ) {
     return Card(
       elevation: 2,
-      shadowColor: Colors.grey.withOpacity(0.1),
+      shadowColor: Colors.grey.withValues(alpha: 0.1),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.0)),
       child: InkWell(
         onTap: () {
@@ -229,6 +229,7 @@ class _WeightSettingPageState extends State<WeightSettingPage> {
       body: {"weight": weight,"attendence_id": attendanceId.toString()},
       fromJson: (json) => GenericResponseModel.fromJson(json),
     );
+    if (!mounted) return false;
     if (apiResponse.statusCode == 200) {
       _dialog?.hide();
       if(apiResponse.data?.status==true){

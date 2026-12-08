@@ -92,17 +92,17 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
   void initState() {
     super.initState();
     percentMeterValue = 2;
-    //print("CheckValueData  ${user.data?.name ?? "NullValue"}");
+    //debugPrint("CheckValueData  ${user.data?.name ?? "NullValue"}");
     _dialog = ProgressDialog(context: context);
     /*final cleaned = profileJson.replaceAll(RegExp(r'[\u0000-\u001F]+'), '');
     final user = GetWavesResponseModel.fromJson(jsonDecode(cleaned));
     user.data?.forEach((element) {
-      print("CheckValueData  ${element.content ?? "EmptyValueCheck"}");
+      debugPrint("CheckValueData  ${element.content ?? "EmptyValueCheck"}");
     });*/
 
     _years = List<int>.generate(10, (index) => DateTime.now().year - index);
     _selectedYear = _years.first;
-    // ✅ Auto-select current month
+    // âœ… Auto-select current month
     final currentMonth = DateTime.now().month.toString().padLeft(2, '0');
 
     _selectedMonth = _months.firstWhere((month) => month.value == currentMonth);
@@ -127,7 +127,7 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
     if (picked != null && picked != _selectedDate) {
       setState(() {
         _selectedDate = picked;
-        print("SelectedDateeee ${_selectedDate}");
+        debugPrint("SelectedDateeee $_selectedDate");
       });
     }
   }
@@ -281,7 +281,7 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
                         text: TextSpan(
                           children: [
                             TextSpan(
-                              text: '${tagLine}',
+                              text: tagLine,
                               style: GoogleFonts.poppins(
                                 color: Colors.black,
                                 fontSize: 12.sp,
@@ -389,8 +389,7 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   mainAxisAlignment: MainAxisAlignment.end,
                                   children: [
-                                    Container(
-                                      child: Row(
+                                    Row(
                                         mainAxisSize: MainAxisSize.max,
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
@@ -416,7 +415,7 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
                                                   BorderRadius.circular(20.r),
                                             ),
                                             child: Text(
-                                              '${currentWeight} kg',
+                                              '$currentWeight kg',
                                               style: GoogleFonts.poppins(
                                                 color: Colors.black,
                                                 fontSize: 15.sp,
@@ -426,7 +425,6 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
                                           ),
                                         ],
                                       ),
-                                    ),
 
                                     SizedBox(height: 16.h),
                                     Container(
@@ -435,8 +433,7 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
                                       color: Colors.black,
                                     ),
                                     SizedBox(height: 16.h),
-                                    Container(
-                                      child: Row(
+                                    Row(
                                         mainAxisSize: MainAxisSize.max,
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
@@ -457,7 +454,7 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
                                               vertical: 8.h,
                                             ),
                                             child: Text(
-                                              '${goalWeight} kg',
+                                              '$goalWeight kg',
                                               style: GoogleFonts.poppins(
                                                 color: Colors.black,
                                                 fontSize: 15.sp,
@@ -467,7 +464,6 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
                                           ),
                                         ],
                                       ),
-                                    ),
                                   ],
                                 ),
 
@@ -542,7 +538,7 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
                                     );
                                   });
 
-                                  // ✅ Month value like 01, 02, 03
+                                  // âœ… Month value like 01, 02, 03
                                   debugPrint(
                                     "Selected Month Value: ${newValue?.value}",
                                   );
@@ -600,7 +596,7 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
                     ),
                     SizedBox(height: 16.0.h),
                     // Placeholder for the graph
-                    Container(height: 250.h, child: createGraph()),
+                    SizedBox(height: 250.h, child: createGraph()),
                     SizedBox(height: 16.h),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -631,6 +627,13 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
                               horizontal: 10.w,
                               vertical: 4.h,
                             ),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10.r),
+                              color:
+                                  is15DaySelected
+                                      ? Color(0xff2F9D8E)
+                                      : Colors.black.withValues(alpha: 0.5),
+                            ),
                             child: Text(
                               "15 Day",
                               style: GoogleFonts.poppins(
@@ -640,13 +643,6 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
                                         : Colors.white,
                                 fontWeight: FontWeight.w600,
                               ),
-                            ),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10.r),
-                              color:
-                                  is15DaySelected
-                                      ? Color(0xff2F9D8E)
-                                      : Colors.black.withOpacity(0.5),
                             ),
                           ),
                         ),
@@ -669,6 +665,13 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
                               horizontal: 10.w,
                               vertical: 4.h,
                             ),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10.r),
+                              color:
+                                  is30DaySelected
+                                      ? Color(0xff2F9D8E)
+                                      : Colors.black.withValues(alpha: 0.5),
+                            ),
                             child: Text(
                               "30 Day",
                               style: GoogleFonts.poppins(
@@ -678,13 +681,6 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
                                         : Colors.white,
                                 fontWeight: FontWeight.w600,
                               ),
-                            ),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10.r),
-                              color:
-                                  is30DaySelected
-                                      ? Color(0xff2F9D8E)
-                                      : Colors.black.withOpacity(0.5),
                             ),
                           ),
                         ),
@@ -774,7 +770,7 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
                           child: TopicTile(
                             imageUrl:
                                 "https://img.freepik.com/free-photo/young-happy-athletic-woman-having-fruit-smoothie-breakfast-kitchen_637285-6196.jpg?semt=ais_hybrid&w=740&q=80",
-                            title: "Today\'s Meal Plan",
+                            title: "Today's Meal Plan",
                           ),
                         ),
                         SizedBox(width: 10.w),
@@ -889,8 +885,8 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
       setState(() {
         loginUserName = apiResponse.data?.data?.name ?? "";
         startingWeight = apiResponse.data?.data?.currentWeight ?? "0.0";
-        print("StartingWeight  ${apiResponse.data?.data?.currentWeight}");
-        print("Uplaodddddd  ${apiResponse.data?.weight_image}");
+        debugPrint("StartingWeight  ${apiResponse.data?.data?.currentWeight}");
+        debugPrint("Uplaodddddd  ${apiResponse.data?.weight_image}");
         isWeightUploaded = apiResponse.data?.weight_image ?? 0;
       });
       getDashboardData();
@@ -906,8 +902,8 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
       maxRetries: 1,
       retryDelaySeconds: 5,
       onRetryCountdown: (sec) {
-      print("CountDownTimer  $sec");
-      if (sec == 1) {
+      debugPrint("CountDownTimer  $sec");
+      if (sec == 1 && mounted) {
 
         showRetryDialog(
           context: context,
@@ -920,6 +916,7 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
       }
       },
     );
+    if (!mounted) return;
     if (apiResponse.statusCode == 200) {
       setState(() {
         plan = apiResponse.data?.mealType?.name ?? "";
@@ -941,7 +938,7 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
         if (calData > 0) {
           calculateWeight = "+${calData.toStringAsFixed(1)}";
         } else {
-          calculateWeight = "${calData.toStringAsFixed(1)}";
+          calculateWeight = calData.toStringAsFixed(1);
         }
 
         userController.daysLeft.value = daysLeft;
@@ -963,13 +960,13 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         showDialog(
           context: context,
-          barrierDismissible: days > 0, // 🚫 disable tap outside when days == 0
+          barrierDismissible: days > 0, // ðŸš« disable tap outside when days == 0
           builder: (_) {
-            return WillPopScope(
-              onWillPop: () async => days > 0, // 🚫 disable back button
+            return PopScope(
+              canPop: days > 0, // ðŸš« disable back button
               child: AlertDialog(
                 title: Text(
-                  days == 0 ? "Plan Expired ❌" : "Plan Ending Soon ⚠️",
+                  days == 0 ? "Plan Expired âŒ" : "Plan Ending Soon âš ï¸",
                 ),
                 content: Text(
                   days == 0
@@ -1004,12 +1001,13 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
         body: body,
         fromJson: (json) => CheckAttendanceResponseModel.fromJson(json),
       );
+      if (!mounted) return;
       debugPrint("ApiResponse\n${apiResponse.data}");
       if (apiResponse.statusCode == 200) {
         _dialog?.hide();
 
         if (apiResponse.data?.status == true) {
-          print("WeightImageUploaddData   ${isWeightUploaded}");
+          debugPrint("WeightImageUploaddData   $isWeightUploaded");
           if (isWeightUploaded == 1) {
             ShowToast.showToast(
               context: context,
@@ -1021,6 +1019,7 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
               PrefKeys.ATTENDANCE_ID,
               apiResponse.data?.data?.id ?? 0,
             );
+            if (!mounted) return;
             FocusScope.of(context).unfocus();
             await Future.delayed(const Duration(milliseconds: 100));
             // Get.to(() => WeightSettingPage());
@@ -1043,7 +1042,7 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
       }
     } catch (e) {
       _dialog?.hide();
-      print(e);
+      debugPrint(e.toString());
     }
   }
 
@@ -1098,9 +1097,9 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
     required double goalWeight,
   }) {
     double percent;
-    print("CheckValueData  $startingWeight");
-    print("CheckValueData  $currentWeight");
-    print("CheckValueData  $goalWeight");
+    debugPrint("CheckValueData  $startingWeight");
+    debugPrint("CheckValueData  $currentWeight");
+    debugPrint("CheckValueData  $goalWeight");
 
     // Weight loss
     if (startingWeight > goalWeight) {
@@ -1116,18 +1115,18 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
     }
     percentMeterValue = percent;
 
-    print("CheckValueData  $percent");
+    debugPrint("CheckValueData  $percent");
 
     return percent.clamp(0.0, 1.0);
   }
 
   Widget greetingTexts() {
-    print("ApiValue $isApiRunning");
+    debugPrint("ApiValue $isApiRunning");
     if (isApiRunning == true) {
       return Text("");
     } else {
       return Text(
-        "${getWeightGreetingMessage(percentMeterValue)}",
+        getWeightGreetingMessage(percentMeterValue),
         textAlign: TextAlign.center,
         style: GoogleFonts.poppins(
           fontSize: 15.sp,
@@ -1139,17 +1138,17 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
   }
 
   String getWeightGreetingMessage(double remainingPercent) {
-    print("DataCheck $remainingPercent");
+    debugPrint("DataCheck $remainingPercent");
 
     if (remainingPercent <= 0.001) {
-      return "🎉 You did it! Time to maintain and shine.";
+      return "ðŸŽ‰ You did it! Time to maintain and shine.";
     } else if (remainingPercent <= 0.20) {
-      return "🔥 You are almost there—keep pushing!";
+      return "ðŸ”¥ You are almost thereâ€”keep pushing!";
     } else if (remainingPercent <= 0.70) {
-      return "💪 Your every step counts. Keep going!";
+      return "ðŸ’ª Your every step counts. Keep going!";
     } else {
       // covers >= 0.70 AND values like 1.16, 1.5, etc.
-      return "🚀 Every journey starts with one step.";
+      return "ðŸš€ Every journey starts with one step.";
     }
   }
 

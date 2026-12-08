@@ -35,7 +35,7 @@ class _SamplepageState extends State<Samplepage> {
               Container(width: 300,height: 300,color: Colors.transparent,),
               Container(width: 300,height: 300,color: Colors.transparent,),
               Positioned(
-                child: Container(
+                child: SizedBox(
                   width: double.infinity,
                   child: Column(
                     children: [

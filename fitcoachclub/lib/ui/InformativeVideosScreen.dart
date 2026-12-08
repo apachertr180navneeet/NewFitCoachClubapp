@@ -1,4 +1,4 @@
-import 'dart:io';
+﻿import 'dart:io';
 
 import 'package:fitcoachclub/ui/YoutubePlayer.dart';
 import 'package:fitcoachclub/widgets/Glide.dart';
@@ -95,7 +95,7 @@ class _InformativevideosscreenState extends State<Informativevideosscreen> {
               child: Card(
                 margin: const EdgeInsets.only(bottom: 16.0),
                 elevation: 2,
-                shadowColor: Colors.grey.withOpacity(0.1),
+                shadowColor: Colors.grey.withValues(alpha: 0.1),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16.0),
                 ),
@@ -104,7 +104,7 @@ class _InformativevideosscreenState extends State<Informativevideosscreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // 🎬 Thumbnail
+                      // ðŸŽ¬ Thumbnail
                       ClipRRect(
                         borderRadius: BorderRadius.circular(12),
                         child: Glide(

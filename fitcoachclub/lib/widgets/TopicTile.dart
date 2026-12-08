@@ -13,14 +13,14 @@ class TopicTile extends StatelessWidget {
 
   final double? width;
   const TopicTile({
-    Key? key,
+    super.key,
     required this.imageUrl,
+    this.width,
     required this.title,
     this.height,
     this.onTap,
-    this.width,
     this.textSize,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +47,7 @@ class TopicTile extends StatelessWidget {
             ),
             Container(
               decoration: BoxDecoration(
-                color: Colors.black.withOpacity(0.7),
+                color: Colors.black.withValues(alpha: 0.7),
                 borderRadius: BorderRadius.circular(10),
               ),
               width: double.infinity,

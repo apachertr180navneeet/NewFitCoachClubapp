@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
 class YoutubeplayerScreen extends StatefulWidget {
-  YoutubeplayerScreen({super.key, required this.videoId});
+  const YoutubeplayerScreen({super.key, required this.videoId});
 
   final String videoId;
 

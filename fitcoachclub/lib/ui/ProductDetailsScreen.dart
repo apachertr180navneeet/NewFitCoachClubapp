@@ -224,6 +224,7 @@ class _ProductdetailsscreenState extends State<Productdetailsscreen> {
       body: body,
       fromJson: (json) => PlaceOrderResponseModel.fromJson(json),
     );
+    if (!mounted) return;
 
     if (response.statusCode == 200) {
       if (response.data?.status == true) {

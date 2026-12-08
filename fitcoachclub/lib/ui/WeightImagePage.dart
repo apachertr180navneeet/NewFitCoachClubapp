@@ -19,7 +19,7 @@ import '../utils/SharedPrefService.dart';
 import '../utils/ShowToast.dart';
 
 class WeightImagePage extends StatefulWidget {
-  WeightImagePage({super.key});
+  const WeightImagePage({super.key});
 
   @override
   State<WeightImagePage> createState() => _WeightImagePageState();
@@ -93,7 +93,7 @@ class _WeightImagePageState extends State<WeightImagePage> {
                   controller: _weightTextController,
                 ),
                 const SizedBox(height: 24),
-                Container(
+                SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: () async{
@@ -198,7 +198,7 @@ class _WeightImagePageState extends State<WeightImagePage> {
         children: [
           Column(
             children: [
-              Container(
+              SizedBox(
                 height: 300,
                 width: double.infinity,
                 child: CustomPaint(
@@ -208,7 +208,7 @@ class _WeightImagePageState extends State<WeightImagePage> {
                       vertical: 20,
                       horizontal: 20,
                     ),
-                    child: Container(
+                    child: SizedBox(
                       width: double.infinity,
                       height: double.infinity,
                       child: Image(
@@ -336,6 +336,7 @@ class _WeightImagePageState extends State<WeightImagePage> {
       file: file,
       fields: {'attendence_id': attendanceId.toString(), "weight": weight},
     );
+    if (!mounted) return;
     if (apiResponse.statusCode == 200) {
       _dialog?.hide();
       //  updateTodayWeight(_weightTextController.text.toString());
@@ -358,6 +359,7 @@ class _WeightImagePageState extends State<WeightImagePage> {
       body: {"weight": weight, "attendence_id": attendanceId.toString()},
       fromJson: (json) => GenericResponseModel.fromJson(json),
     );
+    if (!mounted) return false;
     if (apiResponse.statusCode == 200) {
       _dialog?.hide();
       if (apiResponse.data?.status == true) {

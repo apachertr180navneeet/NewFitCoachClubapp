@@ -26,7 +26,7 @@ import '../widgets/StarRatings.dart';
 import 'NotificationScreen.dart';
 
 class ProfilePage extends StatefulWidget {
-  ProfilePage({super.key});
+  const ProfilePage({super.key});
 
   @override
   State<ProfilePage> createState() => _ProfilePageState();
@@ -100,7 +100,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '${loginUserName}',
+                    loginUserName,
                     style: GoogleFonts.raleway(
                       fontWeight: FontWeight.bold,
                       fontSize: 24.sp,
@@ -367,6 +367,12 @@ class _ProfilePageState extends State<ProfilePage> {
                           Icons.double_arrow_rounded,
                           color: Colors.white,
                         ),
+                        activeThumbColor: Color(0xff2F9D8E),
+                        activeTrackColor: Colors.black,
+                        onSwipe: () async {
+                          await SharedPrefService.clearAll();
+                          Get.offAll(LoginPage());
+                        },
                         child: Text(
                           "Swipe...",
                           style: GoogleFonts.poppins(
@@ -375,12 +381,6 @@ class _ProfilePageState extends State<ProfilePage> {
                             fontWeight: FontWeight.w800,
                           ),
                         ),
-                        activeThumbColor: Color(0xff2F9D8E),
-                        activeTrackColor: Colors.black,
-                        onSwipe: () async {
-                          await SharedPrefService.clearAll();
-                          Get.offAll(LoginPage());
-                        },
                       ),
                       SizedBox(height: 15.h),
                       Align(

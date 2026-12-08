@@ -164,7 +164,6 @@ class _QRViewExampleState extends State<QRViewExample> {
   @override
   void dispose() {
     _isScanning = false;
-    controller?.dispose();
     super.dispose();
   }
 
@@ -186,6 +185,7 @@ class _QRViewExampleState extends State<QRViewExample> {
         body: body,
         fromJson: (json) => ScanQrCodeResponseModel.fromJson(json),
       );
+      if (!mounted) return;
       if (apiResponse.statusCode == 200) {
         _dialog?.hide();
         if (apiResponse.data?.status == true) {
@@ -211,7 +211,7 @@ class _QRViewExampleState extends State<QRViewExample> {
       }
     } catch (e) {
       _dialog?.hide();
-      print(e);
+      debugPrint(e.toString());
     }
   }
 }

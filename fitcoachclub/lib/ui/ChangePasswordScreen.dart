@@ -11,7 +11,7 @@ import 'package:toastification/toastification.dart';
 import '../apiModel/ChangePasswordModel/ChangePasswordResponseModel.dart';
 
 class ChangePasswordScreen extends StatefulWidget {
-  ChangePasswordScreen({super.key});
+  const ChangePasswordScreen({super.key});
 
   @override
   State<ChangePasswordScreen> createState() => _ChangePasswordScreenState();
@@ -253,6 +253,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
           body: body,
           fromJson: (json) => ChangePasswordResponseModel.fromJson(json),
         );
+        if (!mounted) return;
         if (apiResponse.statusCode == 200) {
           _dialog?.hide();
           if (apiResponse.data?.status == true) {

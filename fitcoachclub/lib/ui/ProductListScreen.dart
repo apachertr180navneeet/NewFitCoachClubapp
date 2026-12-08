@@ -89,7 +89,7 @@ class _ProductlistscreenState extends State<Productlistscreen> {
   void initState() {
     super.initState();
     _scrollController.addListener(_scrollListener);
-    print("MyDataToShow  ${widget.notiTitle}");
+    debugPrint("MyDataToShow  ${widget.notiTitle}");
     getProducts(_page);
   }
 
@@ -204,7 +204,7 @@ class _ProductlistscreenState extends State<Productlistscreen> {
                       margin: EdgeInsets.zero,
                       color: Colors.white,
                       elevation: 2,
-                      shadowColor: Colors.grey.withOpacity(0.1),
+                      shadowColor: Colors.grey.withValues(alpha: 0.1),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(4.r),
                       ),
@@ -236,7 +236,7 @@ class _ProductlistscreenState extends State<Productlistscreen> {
                                 ),
                                 SizedBox(height: 4.h),
                                 Text(
-                                  '₹${product.price.toStringAsFixed(2)}',
+                                  'â‚¹${product.price.toStringAsFixed(2)}',
                                   style: GoogleFonts.poppins(
                                     color: Colors.black,
                                     fontWeight: FontWeight.bold,
@@ -255,6 +255,14 @@ class _ProductlistscreenState extends State<Productlistscreen> {
                                     width: double.infinity,
                                     child: ElevatedButton(
                                       onPressed: () => _addToCart(product),
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: Color(0xff2F9D8E),
+                                        foregroundColor: Colors.white,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(4.r),
+                                        ),
+                                      ),
                                       child: Row(
                                         mainAxisAlignment: MainAxisAlignment.center,
                                         children: [
@@ -268,14 +276,6 @@ class _ProductlistscreenState extends State<Productlistscreen> {
                                             ),
                                           ),
                                         ],
-                                      ),
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: Color(0xff2F9D8E),
-                                        foregroundColor: Colors.white,
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(4.r),
-                                        ),
                                       ),
                                     ),
                                   )
@@ -346,7 +346,7 @@ class _ProductlistscreenState extends State<Productlistscreen> {
                             fontSize: 16.sp),
                       ),
                       Text(
-                        '₹${cartTotal.toStringAsFixed(2)}',
+                        'â‚¹${cartTotal.toStringAsFixed(2)}',
                         style: GoogleFonts.poppins(
                           fontWeight: FontWeight.bold,
                             color: Colors.white, fontSize: 16.sp),
@@ -384,7 +384,6 @@ class _ProductlistscreenState extends State<Productlistscreen> {
                   price: double.parse(item.price ?? "0.0"),
                 ),
               );
-              ;
             });
             _isLoadingMore = false;
           });
@@ -400,6 +399,7 @@ class _ProductlistscreenState extends State<Productlistscreen> {
       body: body,
       fromJson: (json) => PlaceOrderResponseModel.fromJson(json),
     );
+    if (!mounted) return;
 
     if (response.statusCode == 200) {
       if (response.data?.status == true) {

@@ -1,4 +1,4 @@
-import 'dart:io';
+﻿import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -90,7 +90,7 @@ class _ActivitieslistscreenState extends State<Activitieslistscreen> {
                 color: Colors.white,
                 margin: const EdgeInsets.only(bottom: 16.0),
                 elevation: 2,
-                shadowColor: Colors.grey.withOpacity(0.1),
+                shadowColor: Colors.grey.withValues(alpha: 0.1),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(4.0),
                 ),
@@ -99,7 +99,7 @@ class _ActivitieslistscreenState extends State<Activitieslistscreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // 🎬 Thumbnail
+                      // ðŸŽ¬ Thumbnail
                       ClipRRect(
                         borderRadius: BorderRadius.circular(4),
                         child: Glide(

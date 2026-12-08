@@ -1,4 +1,4 @@
-import 'dart:io';
+﻿import 'dart:io';
 
 import 'package:fitcoachclub/ui/DashboardScreen.dart';
 import 'package:fitcoachclub/ui/Samplepage.dart';
@@ -96,7 +96,7 @@ class _SplashscreenpageState extends State<Splashscreenpage> {
                           ),
                         ),
                       ),
-                      Text("Made in India with ❤️ Digiyog Techosoft",
+                      Text("Made in India with â¤ï¸ Digiyog Techosoft",
                           style: GoogleFonts.poppins(
                               fontSize: 12,
                               color: Colors.white,
@@ -125,7 +125,7 @@ class _SplashscreenpageState extends State<Splashscreenpage> {
     final PackageInfo packageInfo = await PackageInfo.fromPlatform();
     setState(() {
       versionCode = packageInfo.version;
-      print("VerisonCodeGet  $versionCode");
+      debugPrint("VerisonCodeGet  $versionCode");
     });
   }
 }

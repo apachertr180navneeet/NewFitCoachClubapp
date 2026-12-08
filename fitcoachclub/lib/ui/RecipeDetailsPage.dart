@@ -15,7 +15,7 @@ class Recipedetailspage extends StatefulWidget {
 
   int recipeId;
 
-  Recipedetailspage({required this.recipeId});
+  Recipedetailspage({super.key, required this.recipeId});
 
   @override
   State<Recipedetailspage> createState() => _RecipedetailspageState();
@@ -82,7 +82,7 @@ class _RecipedetailspageState extends State<Recipedetailspage> {
                       constraints.biggest.height <
                       expandedHeight - kToolbarHeight;
 
-                  print("Collapsed ===== $isCollapsed");
+                  debugPrint("Collapsed ===== $isCollapsed");
 
                   return FlexibleSpaceBar(
                     centerTitle: true,
@@ -141,7 +141,7 @@ class _RecipedetailspageState extends State<Recipedetailspage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            '• ',
+            'â€¢ ',
             style: TextStyle(
               fontSize: 16,
               height: 1.5,

@@ -115,9 +115,9 @@ class _NewbodycompositionscreenState extends State<Newbodycompositionscreen> {
                               Get.to(() => Disclamerpage());
                             },
                             child: Text(
-                              "ⓘ Data Sources & Disclaimer",
+                              "â“˜ Data Sources & Disclaimer",
                               style: GoogleFonts.raleway(
-                                color: Colors.blue.withOpacity(0.75),
+                                color: Colors.blue.withValues(alpha: 0.75),
                                 fontSize: 12.sp,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -138,9 +138,9 @@ class _NewbodycompositionscreenState extends State<Newbodycompositionscreen> {
                                       MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      "${overAllHealth}/100",
+                                      "$overAllHealth/100",
                                       style: GoogleFonts.raleway(
-                                        color: Colors.black.withOpacity(0.74),
+                                        color: Colors.black.withValues(alpha: 0.74),
                                         fontSize: 22.sp,
                                         fontWeight: FontWeight.bold,
                                       ),
@@ -148,7 +148,7 @@ class _NewbodycompositionscreenState extends State<Newbodycompositionscreen> {
                                     Text(
                                       getHealthStatus(overAllHealth ?? 0),
                                       style: GoogleFonts.raleway(
-                                        color: Colors.black.withOpacity(0.74),
+                                        color: Colors.black.withValues(alpha: 0.74),
                                         fontSize: 17.sp,
                                         fontWeight: FontWeight.bold,
                                       ),
@@ -168,7 +168,7 @@ class _NewbodycompositionscreenState extends State<Newbodycompositionscreen> {
                             child: Text(
                               textAlign: TextAlign.center,
                               style: GoogleFonts.raleway(
-                                color: Colors.black.withOpacity(0.74),
+                                color: Colors.black.withValues(alpha: 0.74),
                                 fontSize: 12.sp,
                               ),
                               "Wellness indicator for tracking progress only",
@@ -207,14 +207,14 @@ class _NewbodycompositionscreenState extends State<Newbodycompositionscreen> {
                             padding: EdgeInsets.all(8.sp),
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
-                              // 🔥 MOST IMPORTANT
+                              // ðŸ”¥ MOST IMPORTANT
                               crossAxisAlignment: CrossAxisAlignment.start,
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Text(
                                   _metrics[index].name ?? "",
                                   style: GoogleFonts.raleway(
-                                    color: Colors.black.withOpacity(0.74),
+                                    color: Colors.black.withValues(alpha: 0.74),
                                     fontSize: 16.sp,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -232,7 +232,7 @@ class _NewbodycompositionscreenState extends State<Newbodycompositionscreen> {
                                 Text(
                                   "Reference Range (WHO)\n${_metrics[index].minValue ?? 0} to ${_metrics[index].maxValue ?? 0}",
                                   style: GoogleFonts.raleway(
-                                    color: Colors.black.withOpacity(0.4),
+                                    color: Colors.black.withValues(alpha: 0.4),
                                     fontSize: 11.sp,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -333,12 +333,12 @@ class _NewbodycompositionscreenState extends State<Newbodycompositionscreen> {
     required double max,
     required double value,
   }) {
-    print("ValueData  $value");
+    debugPrint("ValueData  $value");
     return SizedBox(
-      width: double.infinity, // 🔥 take full grid item width
+      width: double.infinity, // ðŸ”¥ take full grid item width
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final width = constraints.maxWidth.w; // ← grid item width
+          final width = constraints.maxWidth.w; // â† grid item width
 
           return Stack(
             alignment: Alignment.centerLeft,

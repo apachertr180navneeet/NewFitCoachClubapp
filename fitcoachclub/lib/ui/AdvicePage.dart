@@ -104,7 +104,7 @@ class _AdvicepageState extends State<Advicepage> {
               width: double.infinity,
               child: Column(
                 children: [
-                  Container(
+                  SizedBox(
                     width: double.infinity,
                     height: 100.h,
                     child: Stack(
@@ -116,7 +116,7 @@ class _AdvicepageState extends State<Advicepage> {
                             "assets/images/ic_advice_toolbar.png",
                           ),
                         ),
-                        Container(color: Colors.black.withOpacity(0.5)),
+                        Container(color: Colors.black.withValues(alpha: 0.5)),
                         Center(
                           child: Text(
                             "Information",

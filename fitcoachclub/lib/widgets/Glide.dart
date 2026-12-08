@@ -9,13 +9,13 @@ class Glide extends StatelessWidget {
   final String? placeholder;
 
   const Glide({
-    Key? key,
+    super.key,
     required this.imageUrl,
     this.fit,
     this.height,
     this.width,
     this.placeholder,
-  }) : super(key: key);
+  });
 
   bool get _isValidUrl =>
       imageUrl.trim().isNotEmpty &&
