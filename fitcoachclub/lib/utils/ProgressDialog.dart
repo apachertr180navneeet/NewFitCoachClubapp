@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'AppColor.dart';
-
 class ProgressDialog {
   BuildContext context;
   late BuildContext _dialogContext; // To keep track of dialog context
