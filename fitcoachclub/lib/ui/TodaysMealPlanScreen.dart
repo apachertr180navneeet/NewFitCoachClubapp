@@ -1,8 +1,8 @@
-import 'dart:io';
+﻿import 'dart:io';
 
 import 'package:fitcoachclub/apiModel/MealResponseModel/MealResponseModel.dart';
 import 'package:fitcoachclub/widgets/Glide.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -144,7 +144,7 @@ class _TodaysmealplanscreenState extends State<Todaysmealplanscreen> {
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              // 🕒 Time Column
+              // ðŸ•’ Time Column
               SizedBox(
                 width: 40.w,
                 child: Text(
@@ -157,7 +157,7 @@ class _TodaysmealplanscreenState extends State<Todaysmealplanscreen> {
                 ),
               ),
 
-              // ⏱ Timeline
+              // â± Timeline
               Column(
                 children: [
                   Expanded(
@@ -199,7 +199,7 @@ class _TodaysmealplanscreenState extends State<Todaysmealplanscreen> {
 
               SizedBox(width: 12.w),
 
-              // 🍽 Meal Card
+              // ðŸ½ Meal Card
               Expanded(child: _buildMealCard(meal)),
             ],
           ),

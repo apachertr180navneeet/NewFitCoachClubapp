@@ -1,9 +1,9 @@
-import 'dart:ffi';
+﻿import 'dart:ffi';
 import 'dart:io';
 
 import 'package:fitcoachclub/apiModel/GenericModel/GenericResponseModel.dart';
 import 'package:fitcoachclub/ui/WeightImagePage.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 

@@ -1,8 +1,8 @@
-import 'dart:convert';
+﻿import 'dart:convert';
 import 'dart:io';
 
 import 'package:fitcoachclub/ui/ProductListScreen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -87,7 +87,7 @@ class _ProductdetailsscreenState extends State<Productdetailsscreen> {
                     ).marginSymmetric(horizontal: 16),
                     const SizedBox(height: 8),
                     Text(
-                      '₹${productPrice ?? ''}',
+                      'â‚¹${productPrice ?? ''}',
                       style: GoogleFonts.poppins(
                         fontSize: 20,
                         fontWeight: FontWeight.w600,

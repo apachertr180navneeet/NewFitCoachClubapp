@@ -1,7 +1,7 @@
-import 'dart:io';
+﻿import 'dart:io';
 
 import 'package:fitcoachclub/utils/ShowToast.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:qr_code_scanner_plus/qr_code_scanner_plus.dart';
@@ -148,9 +148,9 @@ class _QRViewExampleState extends State<QRViewExample> {
     this.controller = controller;
 
     controller.scannedDataStream.listen((scanData) async {
-      if (_isScanning) return; // 🚫 block multiple scans
+      if (_isScanning) return; // ðŸš« block multiple scans
 
-      _isScanning = true; // 🔒 lock scanning
+      _isScanning = true; // ðŸ”’ lock scanning
 
       result = scanData;
 

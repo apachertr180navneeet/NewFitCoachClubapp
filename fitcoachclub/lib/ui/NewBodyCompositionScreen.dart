@@ -1,7 +1,7 @@
-import 'dart:io';
+﻿import 'dart:io';
 
 import 'package:fitcoachclub/apiModel/BodyCompositionResponseModel/BodyCompositionResponseModel.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:girix_code_gauge/girix_code_gauge.dart';
@@ -115,7 +115,7 @@ class _NewbodycompositionscreenState extends State<Newbodycompositionscreen> {
                               Get.to(() => Disclamerpage());
                             },
                             child: Text(
-                              "â“˜ Data Sources & Disclaimer",
+                              "Ã¢â€œËœ Data Sources & Disclaimer",
                               style: GoogleFonts.raleway(
                                 color: Colors.blue.withValues(alpha: 0.75),
                                 fontSize: 12.sp,
@@ -207,7 +207,7 @@ class _NewbodycompositionscreenState extends State<Newbodycompositionscreen> {
                             padding: EdgeInsets.all(8.sp),
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
-                              // ðŸ”¥ MOST IMPORTANT
+                              // Ã°Å¸â€Â¥ MOST IMPORTANT
                               crossAxisAlignment: CrossAxisAlignment.start,
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
@@ -335,10 +335,10 @@ class _NewbodycompositionscreenState extends State<Newbodycompositionscreen> {
   }) {
     debugPrint("ValueData  $value");
     return SizedBox(
-      width: double.infinity, // ðŸ”¥ take full grid item width
+      width: double.infinity, // Ã°Å¸â€Â¥ take full grid item width
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final width = constraints.maxWidth.w; // â† grid item width
+          final width = constraints.maxWidth.w; // Ã¢â€ Â grid item width
 
           return Stack(
             alignment: Alignment.centerLeft,

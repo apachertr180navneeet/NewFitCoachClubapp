@@ -1,5 +1,5 @@
-import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
+﻿import 'package:fl_chart/fl_chart.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
@@ -247,7 +247,7 @@ class WeightLineChart extends StatelessWidget {
           strokeColor: const Color(0xff2F9D8E),
         ),
       ),
-      // ðŸ”¥ FILL COLOR
+      // Ã°Å¸â€Â¥ FILL COLOR
       belowBarData: BarAreaData(
         show: true,
         gradient: LinearGradient(

@@ -1,7 +1,7 @@
-import 'dart:io';
+﻿import 'dart:io';
 
 import 'package:fitcoachclub/widgets/Glide.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -141,7 +141,7 @@ class _RecipedetailspageState extends State<Recipedetailspage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'â€¢ ',
+            'Ã¢â‚¬Â¢ ',
             style: TextStyle(
               fontSize: 16,
               height: 1.5,

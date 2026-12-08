@@ -1,8 +1,8 @@
-import 'dart:io';
+﻿import 'dart:io';
 
 import 'package:fitcoachclub/apiModel/ViewAttendanceResponseModel/ViewAttendanceResponseModel.dart';
 import 'package:fitcoachclub/network/ApiHelper.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
@@ -319,7 +319,7 @@ class CustomCalendar extends StatefulWidget {
   final List<DateTime> disabledDates; // Red - Absent
   final List<DateTime> presentDates; // Yellow - Present
   final List<DateTime> offDates; // Grey - Off day
-  final bool disableWeekends; // âœ… New
+  final bool disableWeekends; // Ã¢Å“â€¦ New
   final Function(DateTime) onDateSelected;
   final Function(DateTime)? onMonthChanged;
 

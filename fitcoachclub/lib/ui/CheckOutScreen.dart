@@ -1,8 +1,8 @@
-import 'dart:convert';
+﻿import 'dart:convert';
 import 'dart:io';
 
 import 'package:fitcoachclub/ui/DashboardScreen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_swipe_button/flutter_swipe_button.dart';
 import 'package:get/get.dart';
@@ -123,7 +123,7 @@ class _CheckoutscreenState extends State<Checkoutscreen> {
                               MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  'â‚¹${product.price.toStringAsFixed(2)}',
+                                  'Ã¢â€šÂ¹${product.price.toStringAsFixed(2)}',
                                   style: GoogleFonts.poppins(
                                     color: Colors.black,
                                     fontWeight: FontWeight.bold,
@@ -178,7 +178,7 @@ class _CheckoutscreenState extends State<Checkoutscreen> {
                       ),
                       SizedBox(width: 10),
                       Text(
-                        'â‚¹${cartTotalAmount.toStringAsFixed(2)}',
+                        'Ã¢â€šÂ¹${cartTotalAmount.toStringAsFixed(2)}',
                         style: GoogleFonts.poppins(
                           color: Colors.black,
                           fontWeight: FontWeight.bold,

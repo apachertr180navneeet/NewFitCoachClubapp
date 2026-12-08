@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
@@ -22,7 +22,7 @@ class _YoutubeplayerState extends State<YoutubeplayerScreen> {
       DeviceOrientation.landscapeRight,
     ]);
     _controller = YoutubePlayerController(
-      initialVideoId: widget.videoId, // ✅ SAFE here
+      initialVideoId: widget.videoId, // âœ… SAFE here
       flags: const YoutubePlayerFlags(
         autoPlay: true,
         mute: false,
@@ -62,7 +62,7 @@ class _YoutubeplayerState extends State<YoutubeplayerScreen> {
             showVideoProgressIndicator: true,
           ),
 
-          // ⬅ Back Button Overlay
+          // â¬… Back Button Overlay
           Positioned(
             top: MediaQuery.of(context).padding.top + 12,
             left: 12,

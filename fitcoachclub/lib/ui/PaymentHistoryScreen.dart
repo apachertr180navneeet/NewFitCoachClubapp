@@ -1,7 +1,7 @@
-import 'dart:io';
+﻿import 'dart:io';
 
 import 'package:fitcoachclub/apiModel/PaymentHistoryResponseModel/PaymentHistoryResponseModel.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -47,7 +47,7 @@ class _PaymenthistoryscreenState extends State<Paymenthistoryscreen> {
     super.initState();
     _years = List<int>.generate(10, (index) => DateTime.now().year - index);
     _selectedYear = _years.first;
-    // ✅ Auto-select current month
+    // âœ… Auto-select current month
     final currentMonth = DateTime.now().month.toString().padLeft(2, '0');
 
     _selectedMonth = _months.firstWhere((month) => month.value == currentMonth);
@@ -144,7 +144,7 @@ class _PaymenthistoryscreenState extends State<Paymenthistoryscreen> {
                                   currentPage = 1;
                                 });
 
-                                // ✅ Month value like 01, 02, 03
+                                // âœ… Month value like 01, 02, 03
                                 debugPrint(
                                   "Selected Month Value: ${newValue?.value}",
                                 );
@@ -315,7 +315,7 @@ class _PaymenthistoryscreenState extends State<Paymenthistoryscreen> {
                                         text: TextSpan(
                                           children: [
                                             TextSpan(
-                                              text: 'Total Amount: ₹',
+                                              text: 'Total Amount: â‚¹',
                                               style: GoogleFonts.poppins(
                                                 color: Colors.black,
                                                 fontSize: 14.sp,

@@ -1,4 +1,4 @@
-import 'dart:io';
+﻿import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -9,7 +9,7 @@ import 'package:fitcoachclub/ui/HomeScreenPage.dart';
 import 'package:fitcoachclub/ui/ProfilePage.dart';
 import 'package:fitcoachclub/ui/QRCodePage.dart';
 import 'package:fitcoachclub/utils/ShowToast.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -52,10 +52,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
     await WidgetsBinding.instance.endOfFrame;
     final messaging = FirebaseMessaging.instance;
 
-    // ðŸ” Request permission (iOS only, safe on Android)
+    // Ã°Å¸â€Â Request permission (iOS only, safe on Android)
     await messaging.requestPermission(alert: true, badge: true, sound: true);
 
-    // ðŸŽ iOS-specific APNS handling
+    // Ã°Å¸ÂÅ½ iOS-specific APNS handling
     if (Platform.isIOS) {
       String? apnsToken;
       int retry = 0;
@@ -67,19 +67,19 @@ class _DashboardScreenState extends State<DashboardScreen> {
       }
 
       if (apnsToken == null) {
-        debugPrint("âŒ APNS token not available (iOS)");
+        debugPrint("Ã¢ÂÅ’ APNS token not available (iOS)");
         return;
       }
     }
 
-    // âœ… Safe for BOTH Android & iOS
+    // Ã¢Å“â€¦ Safe for BOTH Android & iOS
     final String? fcmToken = await messaging.getToken();
 
     if (fcmToken != null && fcmToken.isNotEmpty) {
       updateDeviceInfo(fcmToken);
-      debugPrint("âœ… FCM TOKEN: $fcmToken");
+      debugPrint("Ã¢Å“â€¦ FCM TOKEN: $fcmToken");
     } else {
-      debugPrint("âŒ FCM token is null");
+      debugPrint("Ã¢ÂÅ’ FCM token is null");
     }
   }
 

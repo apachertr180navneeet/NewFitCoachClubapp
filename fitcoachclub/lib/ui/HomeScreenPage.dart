@@ -1,8 +1,8 @@
-import 'package:fitcoachclub/apiModel/DashboardProfileResponseModel/DashboardProfileResponseModel.dart';
+﻿import 'package:fitcoachclub/apiModel/DashboardProfileResponseModel/DashboardProfileResponseModel.dart';
 import 'package:fitcoachclub/ui/CalendarPageDemo.dart';
 import 'package:fitcoachclub/utils/PrefKeys.dart';
 import 'package:fitcoachclub/utils/SharedPrefService.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:focus_detector_v2/focus_detector_v2.dart';
 import 'package:get/get.dart';
@@ -102,7 +102,7 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
 
     _years = List<int>.generate(10, (index) => DateTime.now().year - index);
     _selectedYear = _years.first;
-    // âœ… Auto-select current month
+    // Ã¢Å“â€¦ Auto-select current month
     final currentMonth = DateTime.now().month.toString().padLeft(2, '0');
 
     _selectedMonth = _months.firstWhere((month) => month.value == currentMonth);
@@ -538,7 +538,7 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
                                     );
                                   });
 
-                                  // âœ… Month value like 01, 02, 03
+                                  // Ã¢Å“â€¦ Month value like 01, 02, 03
                                   debugPrint(
                                     "Selected Month Value: ${newValue?.value}",
                                   );
@@ -960,13 +960,13 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         showDialog(
           context: context,
-          barrierDismissible: days > 0, // ðŸš« disable tap outside when days == 0
+          barrierDismissible: days > 0, // Ã°Å¸Å¡Â« disable tap outside when days == 0
           builder: (_) {
             return PopScope(
-              canPop: days > 0, // ðŸš« disable back button
+              canPop: days > 0, // Ã°Å¸Å¡Â« disable back button
               child: AlertDialog(
                 title: Text(
-                  days == 0 ? "Plan Expired âŒ" : "Plan Ending Soon âš ï¸",
+                  days == 0 ? "Plan Expired Ã¢ÂÅ’" : "Plan Ending Soon Ã¢Å¡Â Ã¯Â¸Â",
                 ),
                 content: Text(
                   days == 0
@@ -1141,14 +1141,14 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
     debugPrint("DataCheck $remainingPercent");
 
     if (remainingPercent <= 0.001) {
-      return "ðŸŽ‰ You did it! Time to maintain and shine.";
+      return "Ã°Å¸Å½â€° You did it! Time to maintain and shine.";
     } else if (remainingPercent <= 0.20) {
-      return "ðŸ”¥ You are almost thereâ€”keep pushing!";
+      return "Ã°Å¸â€Â¥ You are almost thereÃ¢â‚¬â€keep pushing!";
     } else if (remainingPercent <= 0.70) {
-      return "ðŸ’ª Your every step counts. Keep going!";
+      return "Ã°Å¸â€™Âª Your every step counts. Keep going!";
     } else {
       // covers >= 0.70 AND values like 1.16, 1.5, etc.
-      return "ðŸš€ Every journey starts with one step.";
+      return "Ã°Å¸Å¡â‚¬ Every journey starts with one step.";
     }
   }
 

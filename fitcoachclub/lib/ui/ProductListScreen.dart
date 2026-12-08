@@ -1,9 +1,9 @@
-import 'dart:convert';
+﻿import 'dart:convert';
 
 import 'package:fitcoachclub/apiModel/PlaceOrder/PlaceOrderResponseModel.dart';
 import 'package:fitcoachclub/utils/ShowToast.dart';
 import 'package:fitcoachclub/widgets/Glide.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -236,7 +236,7 @@ class _ProductlistscreenState extends State<Productlistscreen> {
                                 ),
                                 SizedBox(height: 4.h),
                                 Text(
-                                  'â‚¹${product.price.toStringAsFixed(2)}',
+                                  'Ã¢â€šÂ¹${product.price.toStringAsFixed(2)}',
                                   style: GoogleFonts.poppins(
                                     color: Colors.black,
                                     fontWeight: FontWeight.bold,
@@ -346,7 +346,7 @@ class _ProductlistscreenState extends State<Productlistscreen> {
                             fontSize: 16.sp),
                       ),
                       Text(
-                        'â‚¹${cartTotal.toStringAsFixed(2)}',
+                        'Ã¢â€šÂ¹${cartTotal.toStringAsFixed(2)}',
                         style: GoogleFonts.poppins(
                           fontWeight: FontWeight.bold,
                             color: Colors.white, fontSize: 16.sp),

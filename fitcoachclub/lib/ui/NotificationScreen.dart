@@ -1,7 +1,7 @@
 ﻿import 'dart:io';
 
 import 'package:fitcoachclub/apiModel/NotificationResponseModel/NotificaitonsResponseModel.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 

@@ -1,6 +1,6 @@
-import 'dart:io';
+﻿import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -129,7 +129,7 @@ class _DisclamerpageState extends State<Disclamerpage> {
                         ),
                       },
 
-                      // 👇 THIS MAKES LINKS CLICKABLE
+                      // ðŸ‘‡ THIS MAKES LINKS CLICKABLE
                       onLinkTap: (url, attributes, element) async {
                         if (url == null) return;
 

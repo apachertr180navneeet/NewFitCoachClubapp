@@ -1,4 +1,4 @@
-import 'dart:io';
+﻿import 'dart:io';
 
 import 'package:fitcoachclub/apiModel/GenericModel/GenericResponseModel.dart';
 import 'package:fitcoachclub/apiModel/viewProfileModel/ViewProfileResponseModel.dart';
@@ -11,7 +11,7 @@ import 'package:fitcoachclub/utils/PrefKeys.dart';
 import 'package:fitcoachclub/utils/SharedPrefService.dart';
 import 'package:fitcoachclub/utils/ShowToast.dart';
 import 'package:fitcoachclub/widgets/Glide.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_swipe_button/flutter_swipe_button.dart';
 import 'package:focus_detector_v2/focus_detector_v2.dart';
@@ -519,7 +519,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
     await Share.share(
       url,
-      subject: "Check out Fit Coach Club 💪\n\n",
+      subject: "Check out Fit Coach Club ðŸ’ª\n\n",
       sharePositionOrigin:
       box!.localToGlobal(Offset.zero) & box.size,
 
