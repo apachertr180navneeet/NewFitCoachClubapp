@@ -1,11 +1,11 @@
 import 'dart:io';
 
-import 'package:fitcoachclub/widgets/Glide.dart';
+import 'package:fitcoachclub/widgets/glide.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../apiModel/AnnouncementResponseModel/AnnouncementResponseModel.dart';
-import '../network/ApiHelper.dart';
+import '../apiModel/AnnouncementResponseModel/announcement_response_model.dart';
+import '../network/api_helper.dart';
 
 // Custom data model for each item
 class AnnouncementItem {

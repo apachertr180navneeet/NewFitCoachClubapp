@@ -1,12 +1,12 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:fitcoachclub/ui/DashboardScreen.dart';
-import 'package:fitcoachclub/ui/SplashScreenPage.dart';
+import 'package:fitcoachclub/ui/dashboard_screen.dart';
+import 'package:fitcoachclub/ui/splash_screen_page.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 
-import 'ObxController/UserController.dart';
-import 'firebaseService/PushNotificationService.dart';
+import 'ObxController/user_controller.dart';
+import 'firebaseService/push_notification_service.dart';
 
 
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
