@@ -46,13 +46,6 @@ class _SplashscreenpageState extends State<Splashscreenpage> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
                   const Spacer(),
-                  // TODO: 1. Add your logo to the `assets/images` folder.
-                  // TODO: 2. Make sure to uncomment the assets section in your pubspec.yaml
-                  /*
-                  flutter:
-                    assets:
-                      - assets/images/
-                  */
                   Image.asset(
                     'assets/images/new_logo.png', // Replace with your logo path
                     height: 150,
