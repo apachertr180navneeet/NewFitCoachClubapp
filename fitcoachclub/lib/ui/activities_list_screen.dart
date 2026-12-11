@@ -46,7 +46,6 @@ class _ActivitieslistscreenState extends State<Activitieslistscreen> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     _scrollController.addListener(_scrollListener);
     getActivities(_page);

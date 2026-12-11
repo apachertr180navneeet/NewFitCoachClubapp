@@ -12,21 +12,21 @@ ViewProfileResponseModel _$ViewProfileResponseModelFromJson(
     ViewProfileResponseModel()
       ..status = json['_status'] as bool?
       ..message = json['_message'] as String?
-      ..qr_code = json['_qr_code'] as String?
+      ..qrCode = json['_qr_code'] as String?
       ..data =
           json['_data'] == null
               ? null
               : Data.fromJson(json['_data'] as Map<String, dynamic>)
-      ..weight_image = (json['weight_image'] as num?)?.toInt();
+      ..weightImage = (json['weight_image'] as num?)?.toInt();
 
 Map<String, dynamic> _$ViewProfileResponseModelToJson(
   ViewProfileResponseModel instance,
 ) => <String, dynamic>{
   '_status': instance.status,
   '_message': instance.message,
-  '_qr_code': instance.qr_code,
+  '_qr_code': instance.qrCode,
   '_data': instance.data,
-  'weight_image': instance.weight_image,
+  'weight_image': instance.weightImage,
 };
 
 Data _$DataFromJson(Map<String, dynamic> json) =>

@@ -9,11 +9,11 @@ class ViewProfileResponseModel {
   @JsonKey(name: "_message")
   String? message;
   @JsonKey(name: "_qr_code")
-  String? qr_code;
+  String? qrCode;
   @JsonKey(name: "_data")
   Data? data;
   @JsonKey(name: "weight_image")
-  int? weight_image;
+  int? weightImage;
   ViewProfileResponseModel();
 
   factory ViewProfileResponseModel.fromJson(Map<String, dynamic> json) =>

@@ -239,12 +239,12 @@ class _LoginPageState extends State<LoginPage> {
     if (response.statusCode == 200) {
       _dialog?.hide();
       if(response.data?.status==true){
-        await SharedPrefService.putString(PrefKeys.AUTH_TOKEN, response.data?.data?.accessToken ?? "");
-        await SharedPrefService.putInt(PrefKeys.LOGIN_USER_ID, response.data?.data?.userData?.id ?? 0);
-        await SharedPrefService.putString(PrefKeys.LOGIN_USER_NAME, response.data?.data?.userData?.name ?? "");
-        await SharedPrefService.putString(PrefKeys.LOGIN_USER_PROFILE_IMAGE, response.data?.data?.userData?.profileImage ?? "");
-        await SharedPrefService.putString(PrefKeys.LOGIN_USER_COACH_NAME, response.data?.data?.userData?.coachName ?? "");
-        await SharedPrefService.putString(PrefKeys.LOGIN_USER_EMAIL, response.data?.data?.userData?.email ?? "");
+        await SharedPrefService.putString(PrefKeys.authToken, response.data?.data?.accessToken ?? "");
+        await SharedPrefService.putInt(PrefKeys.loginUserId, response.data?.data?.userData?.id ?? 0);
+        await SharedPrefService.putString(PrefKeys.loginUserName, response.data?.data?.userData?.name ?? "");
+        await SharedPrefService.putString(PrefKeys.loginUserProfileImage, response.data?.data?.userData?.profileImage ?? "");
+        await SharedPrefService.putString(PrefKeys.loginUserCoachName, response.data?.data?.userData?.coachName ?? "");
+        await SharedPrefService.putString(PrefKeys.loginUserEmail, response.data?.data?.userData?.email ?? "");
       //  ShowToast.showToast(context: context, message: message);
         Get.offAll(()=> DashboardScreen());
 

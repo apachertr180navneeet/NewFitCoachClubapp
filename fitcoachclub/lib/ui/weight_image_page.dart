@@ -186,13 +186,13 @@ class _WeightImagePageState extends State<WeightImagePage> {
             style: GoogleFonts.raleway(fontSize: 16, color: Colors.black54),
           ),
           const SizedBox(height: 24),
-          WeightImageBox(),
+          weightImageBox(),
         ],
       ),
     );
   }
 
-  Widget WeightImageBox() {
+  Widget weightImageBox() {
     if (isImageAdded) {
       return Stack(
         children: [
@@ -329,7 +329,7 @@ class _WeightImagePageState extends State<WeightImagePage> {
   Future<void> uploadImage(File? file, String weight) async {
     _dialog?.show();
     int attendanceId =
-        await SharedPrefService.getInt(PrefKeys.ATTENDANCE_ID) ?? 0;
+        await SharedPrefService.getInt(PrefKeys.attendanceId) ?? 0;
     var apiResponse = await ApiHelper.uploadMultipart(
       endpoint: "https://fitcoachclub.com/api/attendence/update-weight",
       fieldName: "weight_image",
@@ -353,7 +353,7 @@ class _WeightImagePageState extends State<WeightImagePage> {
   Future<bool> updateTodayWeight(String weight) async {
     _dialog?.show();
     int attendanceId =
-        await SharedPrefService.getInt(PrefKeys.ATTENDANCE_ID) ?? 0;
+        await SharedPrefService.getInt(PrefKeys.attendanceId) ?? 0;
     var apiResponse = await ApiHelper.postRequest(
       url: "https://fitcoachclub.com/api/attendence/update-weight",
       body: {"weight": weight, "attendence_id": attendanceId.toString()},

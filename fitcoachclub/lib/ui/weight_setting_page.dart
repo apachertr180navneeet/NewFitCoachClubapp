@@ -222,7 +222,7 @@ class _WeightSettingPageState extends State<WeightSettingPage> {
   }
   Future<bool> updateTodayWeight(String weight) async{
     _dialog?.show();
-    int attendanceId = await SharedPrefService.getInt(PrefKeys.ATTENDANCE_ID) ?? 0;
+    int attendanceId = await SharedPrefService.getInt(PrefKeys.attendanceId) ?? 0;
     var apiResponse = await ApiHelper.postRequest(
       url: "https://fitcoachclub.com/api/attendence/update-weight",
       body: {"weight": weight,"attendence_id": attendanceId.toString()},

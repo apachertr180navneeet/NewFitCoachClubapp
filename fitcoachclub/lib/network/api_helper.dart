@@ -50,7 +50,7 @@ class ApiHelper {
     while (true) {
       try {
         final token =
-        await SharedPrefService.getString(PrefKeys.AUTH_TOKEN);
+        await SharedPrefService.getString(PrefKeys.authToken);
 
         final response = await http
             .post(
@@ -239,7 +239,7 @@ class ApiHelper {
   }) async {
     Map<String, String> headers = {
       'Authorization':
-      'Bearer ${await SharedPrefService.getString(PrefKeys.AUTH_TOKEN)}',
+      'Bearer ${await SharedPrefService.getString(PrefKeys.authToken)}',
       'Accept': 'application/json',
     };
 

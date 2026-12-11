@@ -376,7 +376,7 @@ class _PaymenthistoryscreenState extends State<Paymenthistoryscreen> {
     }
   }
   Future<void> getProfile() async {
-    int userId = await SharedPrefService.getInt(PrefKeys.LOGIN_USER_ID) ?? 0;
+    int userId = await SharedPrefService.getInt(PrefKeys.loginUserId) ?? 0;
     Map<String, dynamic> body = {"user_id": userId};
     var apiResponse = await ApiHelper.postRequest(
       url: "https://fitcoachclub.com/api/users/view-profile",

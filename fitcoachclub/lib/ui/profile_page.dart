@@ -424,7 +424,7 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 
   Future<void> getProfile() async {
-    int userId = await SharedPrefService.getInt(PrefKeys.LOGIN_USER_ID) ?? 0;
+    int userId = await SharedPrefService.getInt(PrefKeys.loginUserId) ?? 0;
     Map<String, dynamic> body = {"user_id": userId};
     var apiResponse = await ApiHelper.postRequest(
       url: "https://fitcoachclub.com/api/users/view-profile",
@@ -434,7 +434,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
     if (apiResponse.statusCode == 200) {
       setState(() {
-        qrCode = apiResponse.data?.qr_code ?? "";
+        qrCode = apiResponse.data?.qrCode ?? "";
         loginUserName = apiResponse.data?.data?.name ?? "";
         loginProfilePic =
             "https://fitcoachclub.com/storage/app/uploads/images/users/${apiResponse.data?.data?.profileImage}";

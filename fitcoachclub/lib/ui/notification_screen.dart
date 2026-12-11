@@ -18,7 +18,6 @@ class _NotificationscreenState extends State<Notificationscreen> {
   final List<Datum> _arrNotifications = [];
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
    getNotifications(1);
   }

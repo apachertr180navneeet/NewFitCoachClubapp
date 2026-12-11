@@ -20,7 +20,6 @@ class Splashscreenpage extends StatefulWidget {
 class _SplashscreenpageState extends State<Splashscreenpage> {
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     getDeviceInfo();
   }
@@ -75,7 +74,7 @@ class _SplashscreenpageState extends State<Splashscreenpage> {
                               ),
                             ),
                             onPressed: ()async {
-                            String token =   await SharedPrefService.getString(PrefKeys.AUTH_TOKEN) ?? "";
+                            String token =   await SharedPrefService.getString(PrefKeys.authToken) ?? "";
 
                             if(token.isNotEmpty){
                               Get.offAll(() => DashboardScreen());

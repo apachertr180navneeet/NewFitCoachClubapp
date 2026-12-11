@@ -38,7 +38,6 @@ class _QRViewExampleState extends State<QRViewExample> {
   }
 @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     _dialog = ProgressDialog(context: context);
   }

@@ -839,11 +839,11 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
 
   Future<void> getUserData() async {
     loginUserName =
-        await SharedPrefService.getString(PrefKeys.LOGIN_USER_NAME) ?? "";
+        await SharedPrefService.getString(PrefKeys.loginUserName) ?? "";
   }
 
   Future<void> getProfile() async {
-    int userId = await SharedPrefService.getInt(PrefKeys.LOGIN_USER_ID) ?? 0;
+    int userId = await SharedPrefService.getInt(PrefKeys.loginUserId) ?? 0;
     Map<String, dynamic> body = {"user_id": userId};
     var apiResponse = await ApiHelper.postRequest(
       url: "https://fitcoachclub.com/api/users/view-profile",
@@ -856,8 +856,8 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
         loginUserName = apiResponse.data?.data?.name ?? "";
         startingWeight = apiResponse.data?.data?.currentWeight ?? "0.0";
         debugPrint("StartingWeight  ${apiResponse.data?.data?.currentWeight}");
-        debugPrint("Uplaodddddd  ${apiResponse.data?.weight_image}");
-        isWeightUploaded = apiResponse.data?.weight_image ?? 0;
+        debugPrint("Uplaodddddd  ${apiResponse.data?.weightImage}");
+        isWeightUploaded = apiResponse.data?.weightImage ?? 0;
       });
       getDashboardData();
     }
@@ -986,7 +986,7 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
             );
           } else {
             await SharedPrefService.putInt(
-              PrefKeys.ATTENDANCE_ID,
+              PrefKeys.attendanceId,
               apiResponse.data?.data?.id ?? 0,
             );
             if (!mounted) return;

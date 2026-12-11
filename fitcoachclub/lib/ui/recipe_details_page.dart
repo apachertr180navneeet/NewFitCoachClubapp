@@ -51,7 +51,6 @@ class _RecipedetailspageState extends State<Recipedetailspage> {
   ];
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     getAllRecipeDetails(widget.recipeId);
   }
@@ -134,8 +133,8 @@ class _RecipedetailspageState extends State<Recipedetailspage> {
     );
   }
 
-  Future<void> getAllRecipeDetails(int recipe_id) async {
-    Map<String, dynamic> body = {"recipe_id": recipe_id};
+  Future<void> getAllRecipeDetails(int recipeId) async {
+    Map<String, dynamic> body = {"recipe_id": recipeId};
     var response = await ApiHelper.postRequest(
       url: "https://fitcoachclub.com/api/recipes/details",
       body: body,

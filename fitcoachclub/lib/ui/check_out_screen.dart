@@ -31,7 +31,6 @@ class _CheckoutscreenState extends State<Checkoutscreen> {
   double cartTotalAmount = 0.0;
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     _dialog = ProgressDialog(context: context);
     debugPrint("CartItemssss  ${jsonEncode(widget.cartItems)}");

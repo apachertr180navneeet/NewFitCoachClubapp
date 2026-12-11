@@ -53,7 +53,6 @@ class _AnnouncementandachivementscreenState
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     _scrollController.addListener(_scrollListener);
     getAnnouncement(_page);

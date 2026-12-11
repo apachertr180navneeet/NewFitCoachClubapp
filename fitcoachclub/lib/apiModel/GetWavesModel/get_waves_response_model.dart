@@ -107,16 +107,16 @@ class Event {
 
 enum ShareType {
   @JsonValue("city")
-  CITY,
+  city,
   @JsonValue("global")
-  GLOBAL
+  global
 }
 
 enum Type {
   @JsonValue("drop")
-  DROP,
+  drop,
   @JsonValue("event")
-  EVENT
+  event
 }
 
 @JsonSerializable()

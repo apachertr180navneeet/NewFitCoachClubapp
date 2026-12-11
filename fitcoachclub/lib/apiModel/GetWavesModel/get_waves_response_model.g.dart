@@ -85,9 +85,9 @@ Map<String, dynamic> _$DatumToJson(Datum instance) => <String, dynamic>{
   'event': instance.event,
 };
 
-const _$TypeEnumMap = {Type.DROP: 'drop', Type.EVENT: 'event'};
+const _$TypeEnumMap = {Type.drop: 'drop', Type.event: 'event'};
 
-const _$ShareTypeEnumMap = {ShareType.CITY: 'city', ShareType.GLOBAL: 'global'};
+const _$ShareTypeEnumMap = {ShareType.city: 'city', ShareType.global: 'global'};
 
 Event _$EventFromJson(Map<String, dynamic> json) =>
     Event()

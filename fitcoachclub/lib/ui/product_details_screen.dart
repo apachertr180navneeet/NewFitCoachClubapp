@@ -32,7 +32,6 @@ class _ProductdetailsscreenState extends State<Productdetailsscreen> {
   ProgressDialog? _dialog;
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     getDetails(widget.product.productId);
     WidgetsBinding.instance.addPostFrameCallback((_) {
