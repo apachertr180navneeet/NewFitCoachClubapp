@@ -1,4 +1,4 @@
-﻿import 'dart:io';
+import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:fitcoachclub/apiModel/BMIResponseModel/BMIResponseModel.dart';
@@ -33,87 +33,6 @@ class Bodycompositionscreen extends StatefulWidget {
 }
 
 class _BodycompositionscreenState extends State<Bodycompositionscreen> {
-  // 2. Dummy data based on the screenshot
-  final List<BodyCompositionMetric> _metrics = [
-    BodyCompositionMetric(
-      icon: Icons.monitor_weight_outlined,
-      name: 'Weight',
-      value: '72.5',
-      unit: 'kg',
-      color: Colors.blue.shade700,
-    ),
-    BodyCompositionMetric(
-      icon: Icons.opacity_outlined,
-      name: 'Body Fat',
-      value: '18.5',
-      unit: '%',
-      color: Colors.orange.shade700,
-    ),
-    BodyCompositionMetric(
-      icon: Icons.fitness_center_outlined,
-      name: 'Muscle Mass',
-      value: '55.2',
-      unit: 'kg',
-      color: Colors.red.shade700,
-    ),
-    BodyCompositionMetric(
-      icon: Icons.accessibility_new_outlined,
-      name: 'Skeletal Muscle',
-      value: '48.0',
-      unit: 'kg',
-      color: Colors.purple.shade700,
-    ),
-    BodyCompositionMetric(
-      icon: Icons.square_foot_outlined,
-      name: 'Bone Mass',
-      value: '3.2',
-      unit: 'kg',
-      color: Colors.brown.shade700,
-    ),
-    BodyCompositionMetric(
-      icon: Icons.water_drop_outlined,
-      name: 'Hydration',
-      value: '58.0',
-      unit: '%',
-      color: Colors.lightBlue.shade700,
-    ),
-    BodyCompositionMetric(
-      icon: Icons.local_fire_department_outlined,
-      name: 'Visceral Fat',
-      value: '4.0',
-      unit: '',
-      color: Colors.orange.shade900,
-    ),
-    BodyCompositionMetric(
-      icon: Icons.egg_outlined,
-      name: 'Protein',
-      value: '19.2',
-      unit: '%',
-      color: Colors.green.shade700,
-    ),
-    BodyCompositionMetric(
-      icon: Icons.layers_outlined,
-      name: 'Subcutaneous Fat',
-      value: '12.1',
-      unit: '%',
-      color: Colors.deepOrange.shade400,
-    ),
-    BodyCompositionMetric(
-      icon: Icons.cake_outlined,
-      name: 'Metabolic Age',
-      value: '26',
-      unit: '',
-      color: Colors.pink.shade400,
-    ),
-    BodyCompositionMetric(
-      icon: Icons.fireplace_outlined,
-      name: 'BMR',
-      value: '1650',
-      unit: 'kcal',
-      color: Colors.orange.shade800,
-    ),
-  ];
-
   double meterValue = 0.0;
 
   @override
