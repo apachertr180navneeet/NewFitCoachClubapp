@@ -1,4 +1,4 @@
-﻿import 'dart:io';
+import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -105,17 +105,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
   void _onItemTapped(int index) {
     _pageController.jumpToPage(index);
   }
-
-  static const Widget _searchPage = Scaffold(
-    body: Center(child: Text('Search')),
-  );
-  static const Widget _qrPage = Scaffold(body: Center(child: Text('Scan QR')));
-  static const Widget _advicePage = Scaffold(
-    body: Center(child: Text('Advice')),
-  );
-  static const Widget _profilePage = Scaffold(
-    body: Center(child: Text('Profile')),
-  );
 
   @override
   Widget build(BuildContext context) {
@@ -309,12 +298,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
       final AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
       body = {
         "fcm_token": fcmToken,
-        "device_id": androidInfo.id ?? "unknown",
+        "device_id": androidInfo.id,
         "device_type": "smartphone",
         "device_os": "Android",
-        "device_os_version": androidInfo.version.release ?? "",
-        "device_manufacturer": androidInfo.manufacturer ?? "",
-        "device_model": androidInfo.model ?? "",
+        "device_os_version": androidInfo.version.release,
+        "device_manufacturer": androidInfo.manufacturer,
+        "device_model": androidInfo.model,
         "app_version": packageInfo.version,
       };
     } else if (Platform.isIOS) {
@@ -324,9 +313,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
         "device_id": iosInfo.identifierForVendor ?? "",
         "device_type": "smartphone",
         "device_os": "iOS",
-        "device_os_version": iosInfo.systemVersion ?? "",
-        "device_manufacturer": iosInfo.name ?? "",
-        "device_model": iosInfo.model ?? "",
+        "device_os_version": iosInfo.systemVersion,
+        "device_manufacturer": iosInfo.name,
+        "device_model": iosInfo.model,
         "app_version": packageInfo.version,
       };
     }

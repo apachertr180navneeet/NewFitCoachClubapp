@@ -1,4 +1,4 @@
-﻿import 'dart:io';
+import 'dart:io';
 
 import 'package:fitcoachclub/network/ApiHelper.dart';
 import 'package:fitcoachclub/utils/ProgressDialog.dart';
@@ -40,8 +40,6 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
     _confirmPasswordController.dispose();
     super.dispose();
   }
-
-  void _submit() {}
 
   @override
   Widget build(BuildContext context) {

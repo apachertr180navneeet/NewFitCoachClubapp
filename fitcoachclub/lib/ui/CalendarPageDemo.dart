@@ -1,4 +1,4 @@
-﻿import 'dart:io';
+import 'dart:io';
 
 import 'package:fitcoachclub/apiModel/ViewAttendanceResponseModel/ViewAttendanceResponseModel.dart';
 import 'package:fitcoachclub/network/ApiHelper.dart';
@@ -235,7 +235,6 @@ class _CalendarpagedemoState extends State<Calendarpagedemo> {
           present.clear();
           disabled.clear();
           arrCombineData.clear();
-          List<Calendarcombinemodel> validDays;
           disabled.addAll(response.data?.data?.absentDates ?? []);
 // Disabled (optional: sort if needed)
           for (final element in disabled) {
@@ -367,7 +366,6 @@ class _CustomCalendarState extends State<CustomCalendar> {
       day.weekday == DateTime.saturday || day.weekday == DateTime.sunday;
 
   List<DateTime> _daysInMonth(DateTime month) {
-    final firstDay = DateTime(month.year, month.month, 1);
     final lastDay = DateTime(month.year, month.month + 1, 0);
     return List.generate(
       lastDay.day,
@@ -481,18 +479,8 @@ class _CustomCalendarState extends State<CustomCalendar> {
               }
 
             //  final isClickable = !(isDisabled || isOff || isWeekend);
-              final isClickable =false;
-
               return GestureDetector(
-                onTap:
-                    isClickable
-                        ? () {
-                          setState(() {
-                            _selectedDate = day;
-                          });
-                          widget.onDateSelected(day);
-                        }
-                        : null,
+                onTap: null,
                 child: Container(
                   decoration: BoxDecoration(
                     color: bgColor,

@@ -1,4 +1,4 @@
-﻿import 'dart:io';
+import 'dart:io';
 
 import 'package:fitcoachclub/widgets/Glide.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,9 +13,9 @@ class Recipedetailspage extends StatefulWidget {
   // final Recipe recipe;
   // const Recipedetailspage({super.key, required this.recipe});
 
-  int recipeId;
+  final int recipeId;
 
-  Recipedetailspage({super.key, required this.recipeId});
+  const Recipedetailspage({super.key, required this.recipeId});
 
   @override
   State<Recipedetailspage> createState() => _RecipedetailspageState();
@@ -122,7 +122,7 @@ class _RecipedetailspageState extends State<Recipedetailspage> {
                       ),
                     ),
                     const SizedBox(height: 24),
-                    Html(data: description ?? ""),
+                    Html(data: description),
                     const SizedBox(height: 12),
                   ],
                 ),
@@ -130,56 +130,6 @@ class _RecipedetailspageState extends State<Recipedetailspage> {
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildIngredientRow(String ingredient) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4.0),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            'Ã¢â‚¬Â¢ ',
-            style: TextStyle(
-              fontSize: 16,
-              height: 1.5,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          Expanded(
-            child: Text(
-              ingredient,
-              style: GoogleFonts.poppins(fontSize: 16, height: 1.5),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildInstructionStep(int step, String instruction) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8.0),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            '$step. ',
-            style: GoogleFonts.poppins(
-              fontWeight: FontWeight.bold,
-              fontSize: 16,
-              height: 1.5,
-            ),
-          ),
-          Expanded(
-            child: Text(
-              instruction,
-              style: GoogleFonts.poppins(fontSize: 16, height: 1.5),
-            ),
-          ),
-        ],
       ),
     );
   }
@@ -195,7 +145,7 @@ class _RecipedetailspageState extends State<Recipedetailspage> {
     if (response.statusCode == 200) {
       if (response.data?.status == true) {
         setState(() {
-          imageUrl = "https://fitcoachclub.com/storage/app/uploads/images/custom-dishes/${response.data?.data?.image}" ?? "";
+          imageUrl = "https://fitcoachclub.com/storage/app/uploads/images/custom-dishes/${response.data?.data?.image}";
           title = response.data?.data?.name ?? "";
           description = response.data?.data?.description ?? "";
         });

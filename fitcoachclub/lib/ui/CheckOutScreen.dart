@@ -1,4 +1,4 @@
-﻿import 'dart:convert';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:fitcoachclub/ui/DashboardScreen.dart';
@@ -16,11 +16,11 @@ import '../widgets/Glide.dart';
 import 'ProductListScreen.dart';
 
 class Checkoutscreen extends StatefulWidget {
-  Checkoutscreen({super.key, required this.cartItems,required this.screenIndex});
+  const Checkoutscreen({super.key, required this.cartItems, required this.screenIndex});
 
-  int? screenIndex;
+  final int? screenIndex;
 
-  List<CartItem> cartItems = [];
+  final List<CartItem> cartItems;
   @override
   State<Checkoutscreen> createState() => _CheckoutscreenState();
 }
@@ -248,7 +248,7 @@ class _CheckoutscreenState extends State<Checkoutscreen> {
                                     widget.cartItems
                                         .map(
                                           (item) => {
-                                        "id": item.product?.productId,
+                                        "id": item.product.productId,
                                         "qty": item.quantity,
                                       },
                                     )

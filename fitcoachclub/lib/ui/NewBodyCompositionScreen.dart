@@ -1,4 +1,4 @@
-﻿import 'dart:io';
+import 'dart:io';
 
 import 'package:fitcoachclub/apiModel/BodyCompositionResponseModel/BodyCompositionResponseModel.dart';
 import 'package:material_ui/material_ui.dart';
@@ -386,11 +386,5 @@ class _NewbodycompositionscreenState extends State<Newbodycompositionscreen> {
         },
       ),
     );
-  }
-
-  Color _getColor(double value) {
-    if (value <= 33) return Colors.green;
-    if (value <= 66) return Colors.blue;
-    return Colors.red;
   }
 }

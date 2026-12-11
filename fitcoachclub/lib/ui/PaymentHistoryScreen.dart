@@ -1,4 +1,4 @@
-﻿import 'dart:io';
+import 'dart:io';
 
 import 'package:fitcoachclub/apiModel/PaymentHistoryResponseModel/PaymentHistoryResponseModel.dart';
 import 'package:material_ui/material_ui.dart';
@@ -35,7 +35,6 @@ class _PaymenthistoryscreenState extends State<Paymenthistoryscreen> {
     MonthItem("Dec", "12"),
   ];
   MonthItem? _selectedMonth;
-  final DateTime _selectedDate = DateTime.now();
   int? _selectedYear;
   late List<int> _years;
   int currentPage = 1;

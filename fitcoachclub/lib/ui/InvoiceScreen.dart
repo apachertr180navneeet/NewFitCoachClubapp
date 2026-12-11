@@ -1,4 +1,4 @@
-﻿import 'dart:io';
+import 'dart:io';
 
 import 'package:fitcoachclub/ui/ProductListScreen.dart'; // Reusing the CartItem and Product classes
 import 'package:material_ui/material_ui.dart';
@@ -12,9 +12,9 @@ import '../apiModel/PurchaseProductDetailsResponseModel/PurchaseProductDetailsRe
 import '../network/ApiHelper.dart';
 
 class Invoicescreen extends StatefulWidget {
-   Invoicescreen({super.key,required this.productHistoryId});
+   const Invoicescreen({super.key, required this.productHistoryId});
 
-   int productHistoryId = -1;
+   final int productHistoryId;
   @override
   State<Invoicescreen> createState() => _InvoicescreenState();
 }
@@ -219,26 +219,6 @@ class _InvoicescreenState extends State<Invoicescreen> {
         separatorBuilder: (context, index) =>
             const Divider(indent: 80, endIndent: 16),
       ),
-    );
-  }
-
-  Widget _buildPriceSummary(double subtotal) {
-    return Column(
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text('Subtotal:',
-                style: GoogleFonts.poppins(
-                    fontSize: 16, color: Colors.grey[600])),
-            Text('\$${subtotal.toStringAsFixed(2)}',
-                style: GoogleFonts.roboto(
-                    fontSize: 16, fontWeight: FontWeight.w500)),
-          ],
-        ),
-        const SizedBox(height: 8),
-        // Tax and Shipping ignored as requested
-      ],
     );
   }
 

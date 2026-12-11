@@ -1,4 +1,4 @@
-﻿import 'package:fl_chart/fl_chart.dart';
+import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -48,9 +48,6 @@ class _GraphdemoscreenState extends State<Graphdemoscreen> {
 
   @override
   Widget build(BuildContext context) {
-    final months = List.generate(12, (i) => i + 1);
-    final years = List.generate(10, (i) => 2020 + i);
-
     return Scaffold(
       appBar: AppBar(title: const Text("Weight Management Chart")),
       body: Padding(
@@ -101,8 +98,6 @@ class WeightLineChart extends StatelessWidget {
 
     final double maxWeight =
     weightData.map((e) => e.weight).reduce((a, b) => a > b ? a : b);
-
-    const double yPadding = 2;
 
     final double range = maxWeight - minWeight;
     final double interval = getDynamicInterval(range);

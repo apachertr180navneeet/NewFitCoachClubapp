@@ -1,4 +1,4 @@
-﻿import 'package:fitcoachclub/apiModel/DashboardProfileResponseModel/DashboardProfileResponseModel.dart';
+import 'package:fitcoachclub/apiModel/DashboardProfileResponseModel/DashboardProfileResponseModel.dart';
 import 'package:fitcoachclub/ui/CalendarPageDemo.dart';
 import 'package:fitcoachclub/utils/PrefKeys.dart';
 import 'package:fitcoachclub/utils/SharedPrefService.dart';
@@ -37,7 +37,6 @@ class HomeScreenPage extends StatefulWidget {
 }
 
 class _HomeScreenPageState extends State<HomeScreenPage> {
-  DateTime _selectedDate = DateTime.now();
   int? _selectedYear;
   late List<int> _years;
   List<WeightData> weightData = [];
@@ -115,21 +114,6 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
     getNotifications(1);
     getProfile();
     isLoading = true;
-  }
-
-  Future<void> _selectDate(BuildContext context) async {
-    final DateTime? picked = await showDatePicker(
-      context: context,
-      initialDate: _selectedDate,
-      firstDate: DateTime(2000),
-      lastDate: DateTime.now(),
-    );
-    if (picked != null && picked != _selectedDate) {
-      setState(() {
-        _selectedDate = picked;
-        debugPrint("SelectedDateeee $_selectedDate");
-      });
-    }
   }
 
   @override
@@ -850,20 +834,6 @@ class _HomeScreenPageState extends State<HomeScreenPage> {
           fit: BoxFit.contain,
         ),
       );
-    }
-
-    if (isLoading) {
-      Future.delayed(Duration(milliseconds: 500), () {
-        if (!mounted) return; // <---- FIX
-        setState(() {
-          isLoading = false;
-        });
-      });
-      return const Center(
-        child: CircularProgressIndicator(color: Colors.black),
-      );
-    } else {
-      return WeightLineChart(weightData: weightData);
     }
   }
 

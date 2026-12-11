@@ -1,5 +1,3 @@
-﻿import 'dart:convert';
-
 import 'package:fitcoachclub/apiModel/PlaceOrder/PlaceOrderResponseModel.dart';
 import 'package:fitcoachclub/utils/ShowToast.dart';
 import 'package:fitcoachclub/widgets/Glide.dart';
@@ -53,16 +51,16 @@ class CartItem {
 }
 
 class Productlistscreen extends StatefulWidget {
-  Productlistscreen(
+  const Productlistscreen(
       {super.key,
-      this.notiTitle,
-      this.screenIndex,
+      this.notiTitle = "",
+      this.screenIndex = 0,
       required this.showBackButton});
 
-  String? notiTitle = "";
-  int? screenIndex = 0;
+  final String? notiTitle;
+  final int? screenIndex;
 
-  bool showBackButton;
+  final bool showBackButton;
 
   @override
   State<Productlistscreen> createState() => _ProductlistscreenState();
@@ -122,12 +120,6 @@ class _ProductlistscreenState extends State<Productlistscreen> {
     });
   }
 
-  void _removeFromCart(CartItem item) {
-    setState(() {
-      _cartItems.remove(item);
-    });
-  }
-
   CartItem? _getCartItemForProduct(Product product) {
     try {
       return _cartItems.firstWhere((item) => item.product.productId == product.productId);
@@ -141,10 +133,6 @@ class _ProductlistscreenState extends State<Productlistscreen> {
     double cartTotal = _cartItems.fold(
       0,
       (total, current) => total + (current.product.price * current.quantity),
-    );
-    int totalItems = _cartItems.fold(
-      0,
-      (total, current) => total + current.quantity,
     );
     final itemWidth = MediaQuery.of(context).size.width.w / 2.w;
     final itemHeight = 300.0.h;

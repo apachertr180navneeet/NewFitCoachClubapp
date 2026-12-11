@@ -1,4 +1,4 @@
-﻿import 'dart:io';
+import 'dart:io';
 
 import 'package:fitcoachclub/apiModel/LoginModel/LoginResponseModel.dart';
 import 'package:fitcoachclub/network/ApiHelper.dart';
@@ -239,7 +239,6 @@ class _LoginPageState extends State<LoginPage> {
     if (response.statusCode == 200) {
       _dialog?.hide();
       if(response.data?.status==true){
-        var message = response.data?.message ?? "";
         await SharedPrefService.putString(PrefKeys.AUTH_TOKEN, response.data?.data?.accessToken ?? "");
         await SharedPrefService.putInt(PrefKeys.LOGIN_USER_ID, response.data?.data?.userData?.id ?? 0);
         await SharedPrefService.putString(PrefKeys.LOGIN_USER_NAME, response.data?.data?.userData?.name ?? "");

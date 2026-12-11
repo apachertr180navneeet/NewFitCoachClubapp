@@ -1,4 +1,4 @@
-﻿import 'dart:io';
+import 'dart:io';
 
 import 'package:fitcoachclub/widgets/Glide.dart';
 import 'package:material_ui/material_ui.dart';
@@ -185,8 +185,7 @@ class _AnnouncementandachivementscreenState
               _items.add(
                 AnnouncementItem(
                   icon:
-                      "https://fitcoachclub.com/storage/app/uploads/images/achievements/${item.image}" ??
-                      "",
+                      "https://fitcoachclub.com/storage/app/uploads/images/achievements/${item.image}",
                   iconColor: Colors.blue.shade800,
                   type: item.type ?? "",
                   title: item.title ?? "",
